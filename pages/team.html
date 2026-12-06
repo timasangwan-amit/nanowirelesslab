@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Team | NanoWireless Lab</title>
+  <title>Team &amp; Join | NanoWireless Lab</title>
   <meta name="description" content="Meet the NanoWireless Lab at SUNY Polytechnic Institute: Dr. Amit Sangwan and the graduate and undergraduate researchers who lead its projects." />
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="../images/favicon-32.png" sizes="32x32" type="image/png" />
@@ -19,6 +19,19 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="NanoWireless Lab, SUNY Polytechnic Institute" />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" />
+  <script>
+    // Apply the saved or system theme before first paint (avoids a white flash in dark mode)
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('nanowireless_theme'); } catch (e) {}
+      if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="../css/style.css" />
   <style>
     .team-section {
@@ -46,7 +59,6 @@
       grid-template-columns: 200px 1fr;
       gap: 2.25rem;
       align-items: start;
-      max-width: 980px;
       padding: 2rem;
       background: var(--bg-card-subtle);
       border: 1px solid var(--border);
@@ -117,13 +129,13 @@
     /* Student grid */
     .student-grid { gap: 1.5rem; background: transparent;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      margin-bottom: 3rem;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      margin-bottom: 0;
     }
 
     .student-card {
       background: var(--bg-white); transition: var(--transition);
-      padding: 1.75rem;
+      padding: 1.6rem 1.25rem;
       transition: background 0.2s;
      border-radius: var(--radius); box-shadow: var(--shadow-sm); border: 1px solid var(--border-lt); transition: var(--transition);}
 
@@ -132,8 +144,8 @@
     }
 
     .student-avatar {
-      width: 56px;
-      height: 56px;
+      width: 72px;
+      height: 72px;
       border-radius: 50%;
       background: var(--blue-lt);
       border: 1px solid var(--blue-mid);
@@ -158,15 +170,16 @@
 
     .student-name {
       font-family: var(--font-serif);
-      font-size: 0.95rem;
-      font-weight: 300;
+      font-size: 1.08rem;
+      font-weight: 500;
       color: var(--text-dark);
       margin-bottom: 0.2rem;
     }
 
     .student-role {
-      font-size: 0.6rem;
-      letter-spacing: 0.1em;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--blue);
       margin-bottom: 0.5rem;
@@ -183,6 +196,11 @@
       padding: 0.15rem 0.5rem;
       margin-bottom: 0.4rem;
     }
+
+    /* Cards can be linked to from news items and the publication list (team.html#first-last) */
+    .student-card { scroll-margin-top: 90px; display: flex; flex-direction: column; align-items: flex-start; }
+    .student-card:target { border-color: var(--suny-gold); box-shadow: 0 0 0 2px var(--suny-gold); }
+    .student-paper { border-bottom-color: var(--suny-gold); }
 
     .student-avatar.initials {
       background: var(--suny-blue);
@@ -231,7 +249,8 @@
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      font-size: 0.58rem;
+      font-size: 0.72rem;
+      font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--blue);
@@ -263,41 +282,83 @@
         padding: 3rem 1rem;
       }
     }
+
+    /* ── SPONSORED PROJECTS (under the PI bio) ── */
+    .pi-support { margin: 1.5rem 0 1.5rem; }
+    .pi-support h3 { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-dark); margin-bottom: 0.4rem; }
+    .pi-support ul { list-style: none; display: grid; gap: 0.25rem; }
+    .pi-support li { font-size: 0.92rem; color: var(--text-mute); }
+    .pi-support strong { color: var(--text-dark); margin-right: 0.4rem; }
+
+    /* ── JOIN ── */
+    .join-section, .contact-band { scroll-margin-top: 70px; }
+    .join-section { background: var(--bg-white); border-bottom: 1px solid var(--border); }
+    .join-title { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 500; line-height: 1.25; color: var(--text-dark); max-width: 30em; margin: -1.5rem 0 2rem; text-wrap: balance; }
+    .positions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+    .position { min-width: 0; padding: 1.5rem; border: 1px solid var(--border); border-top: 3px solid var(--suny-blue); background: var(--bg-card-subtle); display: flex; flex-direction: column; }
+    [data-theme="dark"] .position { border-top-color: var(--suny-gold); }
+    .position h3 { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 500; color: var(--text-dark); margin-bottom: 0.5rem; }
+    .position p { font-size: 0.93rem; line-height: 1.7; color: var(--text-mid); margin-bottom: 1rem; }
+    .position-status { margin-top: auto; font-size: 0.8rem; font-weight: 700; color: var(--gold-text); }
+
+    /* ── CONTACT (navy band) ── */
+    .contact-band { background: var(--suny-navy); color: #fff; border-top: 4px solid var(--suny-gold); }
+    .contact-band .section-label { color: var(--suny-gold); margin-bottom: 1rem; }
+    .contact-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3.5rem; align-items: start; }
+    .contact-grid > * { min-width: 0; }
+    .contact-title { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 500; line-height: 1.25; color: #fff; margin-bottom: 1rem; }
+    .contact-text { font-size: 0.95rem; line-height: 1.75; color: rgba(255, 255, 255, 0.82); max-width: 58ch; margin-bottom: 1.5rem; }
+    .contact-email { display: inline-block; font-family: var(--font-serif); font-size: 1.35rem; color: var(--suny-gold); border-bottom: 2px solid rgba(235, 171, 33, 0.45); padding-bottom: 0.15rem; overflow-wrap: anywhere; }
+    .contact-email:hover { color: #fff; border-bottom-color: #fff; }
+    .contact-details { display: grid; gap: 1.75rem; padding-top: 0.5rem; }
+    .contact-details h3 { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--suny-gold); margin-bottom: 0.5rem; }
+    .contact-details address { font-style: normal; font-size: 0.93rem; line-height: 1.7; color: rgba(255, 255, 255, 0.85); margin-bottom: 0.4rem; }
+    .contact-details a { font-size: 0.9rem; font-weight: 600; color: #fff; line-height: 1.9; }
+    .contact-details a:hover { color: var(--suny-gold); }
+
+    @media (max-width: 900px) {
+      .positions, .contact-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+      .contact-grid { gap: 2.5rem; }
+    }
   </style>
 </head>
 
 <body>
 
-  <!-- SUNY POLY AFFILIATION BAR -->
-  <div class="suny-bar">
-    <a href="https://sunypoly.edu" target="_blank" rel="noopener">
-      <img src="../images/sunypoly-wordmark-white.png" alt="SUNY Polytechnic Institute" />
-    </a>
-    <span>College of Engineering · Utica, NY</span>
-  </div>
-
-  <nav class="nav">
-    <a class="nav-logo" href="../index.html">Nano<span>Wireless</span> Lab</a>
-    <button class="nav-menu-btn" aria-label="Menu">☰</button>
-    <ul class="nav-links">
-      <li><a href="../index.html">Home</a></li>
-      <li><a href="research.html">Research</a></li>
-      <li><a href="publications.html">Publications</a></li>
-      <li><a href="team.html" class="active">Team</a></li>
-      <li><a href="news.html">News</a></li>
-      <li><a href="contact.html">Contact</a></li>
-    </ul>
-      <button class="theme-toggle" aria-label="Toggle theme">
-        <svg class="moon-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-        <svg class="sun-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="../index.html" aria-label="NanoWireless Lab home">
+        <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="32.5" height="32.5" rx="2" fill="#1E376C" stroke="#EBAB21" stroke-width="1.5" />
+          <rect x="8" y="20" width="6" height="6" fill="#EBAB21" />
+          <path d="M11 15a8 8 0 0 1 8 8M11 10a13 13 0 0 1 13 13M11 5a18 18 0 0 1 18 18" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+        <span class="brand-name">Nano<em>Wireless</em> Lab</span>
+      </a>
+      <a class="brand-suny" href="https://sunypoly.edu" target="_blank" rel="noopener">
+        <img src="../images/sunypoly-wordmark-white.png" alt="SUNY Polytechnic Institute" height="20" />
+      </a>
+      <nav class="nav" aria-label="Main">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="publications.html">Publications</a></li>
+          <li><a href="team.html" class="active" aria-current="page">Team</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" aria-label="Toggle dark mode">
+        <svg class="moon-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        <svg class="sun-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
       </button>
-    
-  </nav>
+      <button class="nav-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+      </button>
+    </div>
+  </header>
 
   <div class="page-header">
     <div class="eyebrow">The People</div>
     <h1>Team</h1>
-    <p>We are a small, growing group of postdoctoral, graduate, and undergraduate researchers. We are recruiting students and collaborators who want to help build the lab.</p>
+    <p>We are a small, growing group of postdoctoral, graduate, and undergraduate researchers. We are recruiting students and collaborators who want to help build the lab. <a href="#join">See openings</a> or <a href="#contact">get in touch</a>.</p>
   </div>
 
   <!-- PI -->
@@ -314,6 +375,14 @@
           <p>Dr. Sangwan founded and directs the NanoWireless Lab at <strong>SUNY Polytechnic Institute</strong>. His research is on wireless communication and sensing at the nanoscale, including nanophotonic and plasmonic links, wireless power for medical implants, and optical interfaces to cells and neurons.</p>
           <p>He believes the next generation of healthcare and connected devices will need wireless links in places today's radio technology cannot reach: inside the body, on a chip, and across a neural interface. He received his PhD from Northeastern University. In his lab, students lead their own projects, write papers as co-authors, and present their work at international conferences.</p>
         </div>
+        <!-- PI to confirm: are both projects awarded (not pending)? -->
+        <div class="pi-support">
+          <h3>Sponsored projects</h3>
+          <ul>
+            <li><strong>SUNY Seed Grant</strong> Developing semiconductor pathways</li>
+            <li><strong>DEVCOM TDAC</strong> Foundational AI model research</li>
+          </ul>
+        </div>
         <div class="pi-ext-links">
           <a class="btn-primary" href="https://scholar.google.com/citations?user=TsjzTJYAAAAJ&hl=en" target="_blank"
             rel="noopener">Google Scholar</a>
@@ -328,30 +397,14 @@
     <div class="section-label">Postdoctoral &amp; Graduate Researchers</div>
     <div class="student-grid">
 
-      <div class="student-card">
+      <div class="student-card" id="abdelmoula-yazizi">
         <div class="student-avatar initials">AY</div>
         <div class="student-name">Dr. Abdelmoula Yazizi</div>
         <div class="student-role">Postdoctoral Researcher</div>
         <div class="student-focus">Advanced AI model design</div>
       </div>
 
-      <div class="student-card">
-        <div class="student-avatar"><img src="../images/Shreya-marri.jpg" alt="Shreya Marri" /></div>
-        <div class="student-name">Shreya Marri</div>
-        <span class="grad-tag">Graduated</span>
-        <div class="student-role">MS · Computer Science</div>
-        <div class="student-focus">Edge AI and precise nanomedicine</div>
-      </div>
-
-      <div class="student-card">
-        <div class="student-avatar initials">SB</div>
-        <div class="student-name">Satwik Rao Balguri</div>
-        <span class="grad-tag">Graduated</span>
-        <div class="student-role">MS · Computer Science</div>
-        <div class="student-focus">Development of physics-informed neural networks</div>
-      </div>
-
-      <div class="student-card">
+      <div class="student-card" id="shreayasee-poddar">
         <div class="student-avatar initials">SP</div>
         <div class="student-name">Shreayasee Poddar</div>
         <div class="student-role">MS Student · Data Analytics</div>
@@ -366,45 +419,40 @@
     <div class="section-label">Undergraduate Researchers</div>
     <div class="student-grid">
 
-      <div class="student-card">
-        <div class="student-avatar"><img src="../images/Dante-Riccoboni.jpg" alt="Dante Riccoboni" /></div>
-        <div class="student-name">Dante Riccoboni</div>
-        <span class="grad-tag">Graduated</span>
-        <div class="student-role">Undergraduate · ECE</div>
-        <div class="student-focus">Wireless power transfer for next-generation smart implants</div>
-      </div>
-
-      <div class="student-card">
+      <div class="student-card" id="david-serino">
         <div class="student-avatar"><img src="../images/David_Serino.jpg" alt="David Serino" /></div>
         <div class="student-name">David Serino</div>
         <div class="student-role">Undergraduate · ECE</div>
         <div class="student-focus">Nano-optical antennas for single-cell sensing</div>
+        <a class="student-link student-paper" href="publications.html#c8">Paper [C8] →</a>
         <a class="student-link" href="https://www.linkedin.com/in/david-serino/" target="_blank" rel="noopener">LinkedIn →</a>
       </div>
 
-      <div class="student-card">
+      <div class="student-card" id="andrew-reed">
         <div class="student-avatar"><img src="../images/Andrew-Reed.jpg" alt="Andrew Reed" /></div>
         <div class="student-name">Andrew Reed</div>
         <div class="student-role">Undergraduate · ECE</div>
         <div class="student-focus">AI-based spectrum sensing and cognitive radio</div>
+        <a class="student-link student-paper" href="publications.html#c6">Paper [C6] →</a>
         <a class="student-link" href="https://www.linkedin.com/in/andrew-reed-84673aa7/" target="_blank" rel="noopener">LinkedIn →</a>
       </div>
 
-      <div class="student-card">
+      <div class="student-card" id="hunter-hanrahan">
         <div class="student-avatar"><img src="../images/Hunter-Hanrahan.jpg" alt="Hunter Hanrahan" /></div>
         <div class="student-name">Hunter Hanrahan</div>
         <div class="student-role">Undergraduate · ECE</div>
         <div class="student-focus">Nanoscale wireless communication and numerical modelling</div>
+      <a class="student-link student-paper" href="publications.html#c8">Paper [C8] →</a>
       </div>
 
-      <div class="student-card">
+      <div class="student-card" id="zackery-sparro">
         <div class="student-avatar initials">ZS</div>
         <div class="student-name">Zackery Sparro</div>
         <div class="student-role">Undergraduate · ECE</div>
         <div class="student-focus">Flexible sensing tags for ex-vivo biomedical models</div>
       </div>
 
-      <div class="student-card">
+      <div class="student-card" id="may-sunday">
         <div class="student-avatar initials">MS</div>
         <div class="student-name">May Sunday</div>
         <div class="student-role">Undergraduate · ECE</div>
@@ -414,15 +462,85 @@
     </div>
   </section>
 
+  <!-- ALUMNI -->
+  <section class="team-section alt">
+    <div class="section-label">Alumni</div>
+    <div class="student-grid">
+      <div class="student-card" id="shreya-marri">
+        <div class="student-avatar"><img src="../images/Shreya-marri.jpg" alt="Shreya Marri" /></div>
+        <div class="student-name">Shreya Marri</div>
+        <div class="student-role">MS · Computer Science</div>
+        <div class="student-focus">Edge AI and precise nanomedicine</div>
+      <a class="student-link student-paper" href="publications.html#c7">Paper [C7] →</a>
+      </div>
 
-  <!-- RECRUITMENT -->
-  <section class="contact-strip">
-    <div>
-      <strong>Join the NanoWireless Lab</strong>
-      <span>We are recruiting motivated graduate and undergraduate students in electrical engineering, computer
-        science, or applied physics to work on wireless systems for the inside of the body.</span>
+      <div class="student-card" id="satwik-rao-balguri">
+        <div class="student-avatar initials">SB</div>
+        <div class="student-name">Satwik Rao Balguri</div>
+        <div class="student-role">MS · Computer Science</div>
+        <div class="student-focus">Development of physics-informed neural networks</div>
+      </div>
+
+      <div class="student-card" id="dante-riccoboni">
+        <div class="student-avatar"><img src="../images/Dante-Riccoboni.jpg" alt="Dante Riccoboni" /></div>
+        <div class="student-name">Dante Riccoboni</div>
+        <div class="student-role">BS · Electrical &amp; Computer Engineering</div>
+        <div class="student-focus">Wireless power transfer for next-generation smart implants</div>
+      </div>
+
     </div>
-    <a href="contact.html">Inquire about positions →</a>
+  </section>
+
+  <!-- JOIN -->
+  <section class="team-section join-section" id="join">
+    <div class="section-label">Join the Lab</div>
+    <h2 class="join-title">Students lead real projects here, and many become co-authors.</h2>
+    <div class="positions">
+      <div class="position">
+        <h3>Undergraduate research</h3>
+        <p>For SUNY Poly students. We offer independent study credit and RA positions. You do not need prior lab experience: we will teach you what you need. Curiosity about wireless systems, photonics, or medical devices is enough to start.</p>
+        <span class="position-status">Open · rolling</span>
+      </div>
+      <div class="position">
+        <h3>Master's thesis and projects</h3>
+        <p>If you are in, or thinking about, SUNY Poly's graduate program and want an advisor in nanophotonics, wireless bioelectronics, or communication systems, get in touch. We will work out a topic that fits your background.</p>
+        <span class="position-status">Open · by discussion</span>
+      </div>
+      <div class="position">
+        <h3>Academic collaborators and co-advising</h3>
+        <p>We want to work with faculty at PhD-granting universities, especially in the Northeast, such as RPI, Syracuse, Cornell, Buffalo, and UMass. If your students' work overlaps with ours, we are open to co-advising and joint projects, and happy to share our lab setup.</p>
+        <span class="position-status">Open anytime</span>
+      </div>
+      <div class="position">
+        <h3>Industry and applied research partners</h3>
+        <p>SUNY Poly sits in the middle of New York's semiconductor and photonics industry. If your company works on nanoscale wireless systems, implant communication, or optical sensing and wants an academic partner, we would be glad to talk.</p>
+        <span class="position-status">Open to discussion</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="team-section contact-band" id="contact">
+    <div class="contact-grid">
+      <div>
+        <div class="section-label">Contact</div>
+        <h2 class="contact-title">Email is the best way to reach us.</h2>
+        <p class="contact-text">A short note about your background and interests goes a long way. A CV or transcript helps but is not required. Use the subject line <em>"[UG Research / MS Thesis / Collaboration]: Your Name"</em>. We aim to reply within one week.</p>
+        <a class="contact-email" href="mailto:sangwaa@sunypoly.edu">sangwaa@sunypoly.edu</a>
+      </div>
+      <div class="contact-details">
+        <div>
+          <h3>Visit</h3>
+          <address>NanoWireless Lab<br />College of Engineering, SUNY Polytechnic Institute<br />100 Seymour Road, Utica, NY 13502</address>
+          <a href="https://maps.google.com/?q=SUNY+Polytechnic+Institute,+100+Seymour+Rd,+Utica,+NY+13502" target="_blank" rel="noopener">Open in Google Maps →</a>
+        </div>
+        <div>
+          <h3>Online</h3>
+          <a href="https://scholar.google.com/citations?user=TsjzTJYAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar →</a><br />
+          <a href="https://sunypoly.edu" target="_blank" rel="noopener">SUNY Polytechnic Institute →</a>
+        </div>
+      </div>
+    </div>
   </section>
 
   <footer>

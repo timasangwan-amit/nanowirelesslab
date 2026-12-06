@@ -18,505 +18,282 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="NanoWireless Lab, SUNY Polytechnic Institute" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" />
+  <script>
+    // Apply the saved or system theme before first paint (avoids a white flash in dark mode)
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('nanowireless_theme'); } catch (e) {}
+      if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css" />
   <style>
-    .pubs-section { padding: 4rem 3rem; background: var(--bg); }
-    .pubs-inner { max-width: 1000px; }
+    /* A plain academic list: grouped by type, one IEEE-style citation per entry */
+    .pubs-section { padding: 3.5rem 3rem 4.5rem; background: var(--bg); }
+    .pubs-inner { max-width: 860px; }
 
-    /* Toolbar: filter chips + Scholar link */
-    .pubs-toolbar {
+    .pubs-intro {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
+      align-items: baseline;
       flex-wrap: wrap;
-      margin-bottom: 1rem;
-    }
-    .pub-filters { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-    .pub-filter {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
+      gap: 0.5rem 2rem;
+      padding-bottom: 1.25rem;
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
       color: var(--text-mute);
-      background: var(--bg-card-subtle);
-      border: 1px solid var(--border);
-      border-radius: 2px;
-      padding: 0.4rem 1rem;
-      cursor: pointer;
-      transition: var(--transition);
     }
-    .pub-filter:hover { border-color: var(--blue); color: var(--blue); }
-    .pub-filter.active { background: var(--blue); border-color: var(--blue); color: #fff; }
-    .pub-filter .count { opacity: 0.7; margin-left: 0.25rem; }
-    .pubs-legend { font-size: 0.85rem; color: var(--text-mute); margin-bottom: 2.5rem; }
+    .pubs-intro a { font-weight: 600; color: var(--gold-text); }
+    .pubs-intro a:hover { color: var(--blue); }
 
-    /* Featured */
-    .featured-heading, .year-heading {
+    .pub-group + .pub-group { margin-top: 3rem; }
+    .pub-group-title {
       font-family: var(--font-serif);
+      font-size: 1.55rem;
       font-weight: 500;
       color: var(--text-dark);
       letter-spacing: -0.01em;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.6rem;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.75rem;
     }
-    .featured-heading { font-size: 1.5rem; margin-bottom: 1.5rem; }
-    .featured-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.5rem;
-      margin-bottom: 3.5rem;
-    }
-    .featured-card {
-      padding: 1.75rem;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-sm);
-      border: 1px solid var(--border-lt);
-      background: var(--bg-card-subtle);
-      display: flex;
-      flex-direction: column;
-    }
-    .featured-card h3 {
-      font-family: var(--font-serif);
-      font-size: 1.2rem;
-      font-weight: 500;
-      color: var(--text-dark);
-      line-height: 1.4;
-      margin: 0.75rem 0 0.5rem;
-    }
-    .featured-card .featured-venue { font-size: 0.85rem; color: var(--text-mute); font-style: italic; margin-bottom: 0.75rem; }
-    .featured-card p { font-size: 0.95rem; color: var(--text-mute); line-height: 1.7; margin-bottom: 1.25rem; flex: 1; }
-
-    /* Publication list */
-    .year-group { margin-bottom: 2.5rem; }
-    .year-heading { font-size: 1.4rem; }
     .pub-list { list-style: none; }
-    .pub-item {
+    .pub {
       display: grid;
       grid-template-columns: 3.25rem 1fr;
-      gap: 1rem;
-      padding: 1.1rem 0;
-      border-bottom: 1px solid var(--border-lt);
+      gap: 0.75rem;
+      padding: 0.9rem 0;
+      border-top: 1px solid var(--border-lt);
+      scroll-margin-top: 90px;
     }
-    .pub-item:last-child { border-bottom: none; }
+    .pub:target { background: var(--bg-hover); }
     .pub-num {
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: 600;
       color: var(--text-mute);
-      padding-top: 0.15rem;
+      font-variant-numeric: tabular-nums;
+      padding-top: 0.1rem;
     }
-    .pub-title {
-      display: block;
-      font-family: var(--font-serif);
-      font-size: 1.08rem;
-      font-weight: 500;
-      color: var(--text-dark);
-      line-height: 1.4;
-      margin-bottom: 0.3rem;
+    .pub p {
+      min-width: 0;
+      font-size: 0.97rem;
+      line-height: 1.7;
+      color: var(--text-mid);
     }
-    .pub-title:hover { color: var(--blue); }
-    .pub-authors { font-size: 0.9rem; color: var(--text-mute); line-height: 1.6; margin-bottom: 0.2rem; }
-    .pub-authors strong { color: var(--text-dark); font-weight: 600; }
-    .lab-student { text-decoration: underline; text-decoration-color: var(--blue); text-underline-offset: 3px; }
-    .pub-venue { font-size: 0.9rem; color: var(--text-mute); line-height: 1.6; }
-    .pub-venue em { color: var(--text-mid); }
-    .pub-type-badge {
-      display: inline-block;
-      font-style: normal;
-      font-size: 0.65rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 0.1rem 0.5rem;
-      border-radius: 4px;
-      margin-right: 0.35rem;
-      vertical-align: 0.1em;
+    .pub strong { color: var(--text-dark); font-weight: 600; }
+    .pub em { color: var(--text-dark); }
+    .pub-title { color: var(--text-dark); font-weight: 500; }
+    .pub-title:hover { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+    .lab-student { text-decoration: underline; text-decoration-color: var(--suny-gold); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+    .pub-links { white-space: nowrap; margin-left: 0.4rem; }
+    .pub-links a {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--gold-text);
     }
-    .badge-journal { background: var(--blue-lt); color: var(--blue); border: 1px solid var(--blue-mid); }
-    .badge-conference { background: #FFF3E0; color: #B45309; border: 1px solid #FBBF24; }
-    .badge-preprint { background: #F0FDF4; color: #166534; border: 1px solid #86EFAC; }
-    .pub-links { margin-top: 0.55rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
-    .pub-link {
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--blue);
-      border: 1px solid var(--blue-mid);
-      border-radius: 4px;
-      padding: 0.2rem 0.6rem;
+    .pub-links a + a::before { content: '·'; color: var(--text-mute); margin: 0 0.4rem; }
+    .pub-links a:hover { color: var(--blue); }
+
+    a.lab-student { color: inherit; }
+    a.lab-student:hover { color: var(--blue); }
+    .bib-btn {
+      font: inherit; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em;
+      color: var(--gold-text); background: none; border: 0; padding: 0; cursor: pointer;
     }
-    .pub-link:hover { background: var(--blue-lt); }
-    .pub-link-pdf { background: var(--blue); border-color: var(--blue); color: #fff; }
-    .pub-link-pdf:hover { background: var(--blue-dark); color: #fff; }
+    .bib-btn:hover { color: var(--blue); }
+    .pub-links a + .bib-btn::before { content: '·'; color: var(--text-mute); margin: 0 0.4rem; }
+    .bib-block {
+      grid-column: 2; margin-top: 0.5rem; padding: 0.9rem 1rem;
+      background: var(--bg-card-subtle); border: 1px solid var(--border); border-left: 3px solid var(--suny-gold);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.78rem; line-height: 1.55;
+      color: var(--text-mid); white-space: pre-wrap; overflow-wrap: anywhere;
+    }
 
     @media (max-width: 768px) {
-      .pubs-section { padding: 3rem 1.5rem; }
-      .pub-item { grid-template-columns: 1fr; gap: 0.25rem; }
+      .pubs-section { padding: 2.5rem 1rem 3.5rem; }
+      .pub { grid-template-columns: 2.75rem 1fr; gap: 0.5rem; }
+      .pub-links { white-space: normal; }
     }
   </style>
 </head>
 <body>
 
-  <!-- SUNY POLY AFFILIATION BAR -->
-  <div class="suny-bar">
-    <a href="https://sunypoly.edu" target="_blank" rel="noopener">
-      <img src="../images/sunypoly-wordmark-white.png" alt="SUNY Polytechnic Institute" />
-    </a>
-    <span>College of Engineering · Utica, NY</span>
-  </div>
-
-  <nav class="nav">
-    <a class="nav-logo" href="../index.html">Nano<span>Wireless</span> Lab</a>
-    <button class="nav-menu-btn" aria-label="Menu">☰</button>
-    <ul class="nav-links">
-      <li><a href="../index.html">Home</a></li>
-      <li><a href="research.html">Research</a></li>
-      <li><a href="publications.html" class="active">Publications</a></li>
-      <li><a href="team.html">Team</a></li>
-      <li><a href="news.html">News</a></li>
-      <li><a href="contact.html">Contact</a></li>
-    </ul>
-      <button class="theme-toggle" aria-label="Toggle theme">
-        <svg class="moon-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-        <svg class="sun-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="../index.html" aria-label="NanoWireless Lab home">
+        <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="32.5" height="32.5" rx="2" fill="#1E376C" stroke="#EBAB21" stroke-width="1.5" />
+          <rect x="8" y="20" width="6" height="6" fill="#EBAB21" />
+          <path d="M11 15a8 8 0 0 1 8 8M11 10a13 13 0 0 1 13 13M11 5a18 18 0 0 1 18 18" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+        <span class="brand-name">Nano<em>Wireless</em> Lab</span>
+      </a>
+      <a class="brand-suny" href="https://sunypoly.edu" target="_blank" rel="noopener">
+        <img src="../images/sunypoly-wordmark-white.png" alt="SUNY Polytechnic Institute" height="20" />
+      </a>
+      <nav class="nav" aria-label="Main">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="publications.html" class="active" aria-current="page">Publications</a></li>
+          <li><a href="team.html">Team</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" aria-label="Toggle dark mode">
+        <svg class="moon-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        <svg class="sun-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
       </button>
-    
-  </nav>
+      <button class="nav-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+      </button>
+    </div>
+  </header>
 
   <div class="page-header">
     <div class="eyebrow">Research Output</div>
     <h1>Publications</h1>
-    <p>Journal articles, conference papers, patents, and theses from the lab and its PI. Download the PDF where one is available, or follow the links to the publisher and Google Scholar.</p>
+    <p>Journal articles, conference papers, patents, and theses from the lab and its PI, newest first in each group.</p>
   </div>
 
   <section class="pubs-section">
    <div class="pubs-inner">
 
-    <!-- FEATURED PUBLICATIONS -->
-    <h2 class="featured-heading">Featured Publications</h2>
-    <div class="featured-grid">
-      <div class="featured-card">
-        <div><span class="pub-type-badge badge-journal">Journal</span></div>
-        <h3>Implantable Integrated Nanophotonic Beamforming Systems for Biological Applications</h3>
-        <div class="featured-venue">IEEE Transactions on Molecular, Biological, and Multi-Scale Communications, 2026</div>
-        <p>An implantable chip that steers light through tissue, to communicate with and stimulate individual cells.</p>
-        <div class="pub-links">
-          <a class="pub-link" href="https://doi.org/10.1109/TMBMC.2025.3647234" target="_blank" rel="noopener">IEEE Xplore</a>
-          <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TsjzTJYAAAAJ&citation_for_view=TsjzTJYAAAAJ:ufrVoPGSRksC" target="_blank" rel="noopener">Google Scholar</a>
-        </div>
-      </div>
-      <div class="featured-card">
-        <div><span class="pub-type-badge badge-journal">Journal</span></div>
-        <h3>Joint Communication and Bio-Sensing with Plasmonic Nano-Systems to Prevent the Spread of Infectious Diseases in the Internet of Nano-Bio Things</h3>
-        <div class="featured-venue">IEEE Journal on Selected Areas in Communications, 2022</div>
-        <p>Nano-devices that detect pathogens in the body and report the result wirelessly, using light-based plasmonic antennas.</p>
-        <div class="pub-links">
-          <a class="pub-link pub-link-pdf" href="https://drive.google.com/file/d/1VrlrYHWukSJTr_MptyOl251C0uEZRc5K/view" target="_blank" rel="noopener">PDF</a>
-          <a class="pub-link" href="https://doi.org/10.1109/JSAC.2022.3214288" target="_blank" rel="noopener">IEEE Xplore</a>
-          <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TsjzTJYAAAAJ&citation_for_view=TsjzTJYAAAAJ:zYLM7Y9cAGgC" target="_blank" rel="noopener">Google Scholar</a>
-        </div>
-      </div>
+    <div class="pubs-intro">
+      <span><strong>Bold</strong>: PI. <span class="lab-student">Underlined</span>: NanoWireless Lab student researchers.</span>
+      <a href="https://scholar.google.com/citations?user=TsjzTJYAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar profile →</a>
     </div>
 
-    <!-- ALL PUBLICATIONS -->
-    <div class="pubs-toolbar">
-      <div class="pub-filters" role="group" aria-label="Filter publications by type">
-        <button class="pub-filter active" data-filter="all">All</button>
-        <button class="pub-filter" data-filter="journal">Journals</button>
-        <button class="pub-filter" data-filter="conference">Conferences</button>
-        <button class="pub-filter" data-filter="other">Patents &amp; Thesis</button>
-      </div>
-      <a class="btn-ghost" href="https://scholar.google.com/citations?user=TsjzTJYAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar profile &rarr;</a>
-    </div>
-    <p class="pubs-legend"><span class="lab-student">Underlined</span> authors are NanoWireless Lab student researchers.</p>
-
-    <div class="year-group">
-      <h2 class="year-heading">2026</h2>
+    <section class="pub-group" aria-labelledby="h-journal">
+      <h2 class="pub-group-title" id="h-journal">Journal Articles</h2>
       <ol class="pub-list">
-      <li class="pub-item" data-type="conference">
-        <span class="pub-num">[C8]</span>
-        <div>
-          <a class="pub-title" href="https://doi.org/10.1145/3818305.3830246" target="_blank" rel="noopener">Design and Analysis of Wireless Nano-Optical Antennas for Single-Cell Resolution Sensing and Communication</a>
-          <p class="pub-authors"><strong>A. Sangwan</strong>, <span class="lab-student">H. Hanrahan</span>, <span class="lab-student">D. Serino</span></p>
-          <p class="pub-venue"><span class="pub-type-badge badge-conference">Conference</span> <em>Proc. 13th ACM International Conference on Nanoscale Computing and Communication (NanoCom)</em>, St. John's, Canada, 2026</p>
-          <div class="pub-links">
-            <a class="pub-link" href="https://doi.org/10.1145/3818305.3830246" target="_blank" rel="noopener">ACM DL</a>
-            <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TsjzTJYAAAAJ&citation_for_view=TsjzTJYAAAAJ:UebtZRa9Y70C" target="_blank" rel="noopener">Google Scholar</a>
-          </div>
-        </div>
-      </li>
-      <li class="pub-item" data-type="conference">
-        <span class="pub-num">[C7]</span>
-        <div>
-          <a class="pub-title" href="https://doi.org/10.1109/SmartNets69662.2026.11604705" target="_blank" rel="noopener">Physics-Based Synthetic Data and On-Device SLM Reasoning for Automated IoT Sensor Fault Detection in Offline Edge Environments</a>
-          <p class="pub-authors"><span class="lab-student">S. Marri</span>, <strong>A. Sangwan</strong></p>
-          <p class="pub-venue"><span class="pub-type-badge badge-conference">Conference</span> <em>International Conference on Smart Applications, Communications and Networking (SmartNets)</em>, Rome, Italy, 2026</p>
-          <div class="pub-links">
-            <a class="pub-link" href="https://doi.org/10.1109/SmartNets69662.2026.11604705" target="_blank" rel="noopener">IEEE Xplore</a>
-            <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TsjzTJYAAAAJ&citation_for_view=TsjzTJYAAAAJ:roLk4NBRz8UC" target="_blank" rel="noopener">Google Scholar</a>
-          </div>
-        </div>
-      </li>
-      <li class="pub-item" data-type="conference">
-        <span class="pub-num">[C6]</span>
-        <div>
-          <a class="pub-title" href="https://doi.org/10.1109/SmartNets69662.2026.11604917" target="_blank" rel="noopener">Edge Intelligence Using Physics-Based ML Models with LLM Reasoning for Spectrum Sensing</a>
-          <p class="pub-authors"><span class="lab-student">A. Reed</span>, <strong>A. Sangwan</strong></p>
-          <p class="pub-venue"><span class="pub-type-badge badge-conference">Conference</span> <em>International Conference on Smart Applications, Communications and Networking (SmartNets)</em>, Rome, Italy, 2026</p>
-          <div class="pub-links">
-            <a class="pub-link" href="https://doi.org/10.1109/SmartNets69662.2026.11604917" target="_blank" rel="noopener">IEEE Xplore</a>
-            <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TsjzTJYAAAAJ&citation_for_view=TsjzTJYAAAAJ:LkGwnXOMwfcC" target="_blank" rel="noopener">Google Scholar</a>
-          </div>
-        </div>
-      </li>
-      <li class="pub-item" data-type="conference">
-        <span class="pub-num">[C5]</span>
-        <div>
-          <a class="pub-title" href="https://doi.org/10.1364/TRANSLATIONAL.2026.TS5E.4" target="_blank" rel="noopener">Implantable Acousto-optic Photonic Integrated Circuits for Opto-Bio Applications</a>
-          <p class="pub-authors"><strong>A. Sangwan</strong>, J. Guida, S. Ghosh, J. M. Jornet</p>
-          <p class="pub-venue"><span class="pub-type-badge badge-conference">Conference</span> <em>Optica Biophotonics Congress: Biomedical Optics</em>, paper TS5E.4, 2026</p>
-          <div class="pub-links">
-            <a class="pub-link" href="https://doi.org/10.1364/TRANSLATIONAL.2026.TS5E.4" target="_blank" rel="noopener">Optica</a>
-            <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TsjzTJYAAAAJ&citation_for_view=TsjzTJYAAAAJ:_FxGoFyzp5QC" target="_blank" rel="noopener">Google Scholar</a>
-          </div>
-        </div>
-      </li>
-      <li class="pub-item" data-type="journal">
+      <li class="pub" id="j9">
         <span class="pub-num">[J9]</span>
-        <div>
-          <a class="pub-title" href="https://doi.org/10.1109/TMBMC.2025.3647234" target="_blank" rel="noopener">Implantable Integrated Nanophotonic Beamforming Systems for Biological Applications</a>
-          <p class="pub-authors"><strong>A. Sangwan</strong>, J. Guida, S. Ghosh, J. M. Jornet</p>
-          <p class="pub-venue"><span class="pub-type-badge badge-journal">Journal</span> <em>IEEE Transactions on Molecular, Biological, and Multi-Scale Communications</em>, vol. 12, pp. 240–252, 2026</p>
-          <div class="pub-links">
-            <a class="pub-link" href="https://doi.org/10.1109/TMBMC.2025.3647234" target="_blank" rel="noopener">IEEE Xplore</a>
-            <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TsjzTJYAAAAJ&citation_for_view=TsjzTJYAAAAJ:ufrVoPGSRksC" target="_blank" rel="noopener">Google Scholar</a>
-          </div>
-        </div>
+        <p><strong>A. Sangwan</strong>, J. Guida, S. Ghosh, J. M. Jornet, “<a class="pub-title" href="https://doi.org/10.1109/TMBMC.2025.3647234" target="_blank" rel="noopener">Implantable Integrated Nanophotonic Beamforming Systems for Biological Applications</a>,” <em>IEEE Transactions on Molecular, Biological, and Multi-Scale Communications</em>, vol. 12, pp. 240–252, 2026.
+          <span class="pub-links"><a href="https://doi.org/10.1109/TMBMC.2025.3647234" target="_blank" rel="noopener">DOI</a></span>
+        </p>
       </li>
-      </ol>
-    </div>
-
-    <div class="year-group">
-      <h2 class="year-heading">2025</h2>
-      <ol class="pub-list">
-      <li class="pub-item" data-type="journal">
+      <li class="pub" id="j8">
         <span class="pub-num">[J8]</span>
-        <div>
-          <a class="pub-title" href="https://doi.org/10.1109/MIOT.2025.3608631" target="_blank" rel="noopener">From Cloud to Edge: Enabling Offline IoT With Small-Scale Language Models</a>
-          <p class="pub-authors"><strong>A. Sangwan</strong>, P. Sen, A. Singh, S. Zaman, Y. Zhou, M. Medley</p>
-          <p class="pub-venue"><span class="pub-type-badge badge-journal">Journal</span> <em>IEEE Internet of Things Magazine</em>, 2025</p>
-          <div class="pub-links">
-            <a class="pub-link pub-link-pdf" href="https://drive.google.com/file/d/1RuyEUwXAODLDuunCVJ6bVGjcUUkSH03f/view" target="_blank" rel="noopener">PDF</a>
-            <a class="pub-link" href="https://doi.org/10.1109/MIOT.2025.3608631" target="_blank" rel="noopener">IEEE Xplore</a>
-            <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TsjzTJYAAAAJ&citation_for_view=TsjzTJYAAAAJ:WF5omc3nYNoC" target="_blank" rel="noopener">Google Scholar</a>
-          </div>
-        </div>
+        <p><strong>A. Sangwan</strong>, P. Sen, A. Singh, S. Zaman, Y. Zhou, M. Medley, “<a class="pub-title" href="https://doi.org/10.1109/MIOT.2025.3608631" target="_blank" rel="noopener">From Cloud to Edge: Enabling Offline IoT With Small-Scale Language Models</a>,” <em>IEEE Internet of Things Magazine</em>, 2025.
+          <span class="pub-links"><a href="https://drive.google.com/file/d/1RuyEUwXAODLDuunCVJ6bVGjcUUkSH03f/view" target="_blank" rel="noopener">PDF</a> <a href="https://doi.org/10.1109/MIOT.2025.3608631" target="_blank" rel="noopener">DOI</a></span>
+        </p>
       </li>
-      </ol>
-    </div>
-
-    <div class="year-group">
-      <h2 class="year-heading">2024</h2>
-      <ol class="pub-list">
-      <li class="pub-item" data-type="journal">
+      <li class="pub" id="j7">
         <span class="pub-num">[J7]</span>
-        <div>
-          <a class="pub-title" href="https://doi.org/10.1007/s13239-024-00748-9" target="_blank" rel="noopener">Feasibility Testing of the Bionet Sonar Ultrasound Transcutaneous Energy Transmission (UTET) System for Wireless Power and Communication of a LVAD</a>
-          <p class="pub-authors">G. Monreal, S. C. Koenig, <strong>A. Sangwan</strong>, R. Guida, J. Huang, E. Demirors, T. Melodia, J. H. Jimenez, M. S. Slaughter</p>
-          <p class="pub-venue"><span class="pub-type-badge badge-journal">Journal</span> <em>Cardiovascular Engineering and Technology</em>, vol. 15, no. 4, pp. 724–737, 2024</p>
-          <div class="pub-links">
-            <a class="pub-link pub-link-pdf" href="https://drive.google.com/file/d/15oTOABtt4X-g3zGWVfn0divUg4J4YkH2/view" target="_blank" rel="noopener">PDF</a>
-            <a class="pub-link" href="https://doi.org/10.1007/s13239-024-00748-9" target="_blank" rel="noopener">Springer</a>
-            <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TsjzTJYAAAAJ&citation_for_view=TsjzTJYAAAAJ:YsMSGLbcyi4C" target="_blank" rel="noopener">Google Scholar</a>
-          </div>
-        </div>
+        <p>G. Monreal, S. C. Koenig, <strong>A. Sangwan</strong>, R. Guida, J. Huang, E. Demirors, T. Melodia, J. H. Jimenez, M. S. Slaughter, “<a class="pub-title" href="https://doi.org/10.1007/s13239-024-00748-9" target="_blank" rel="noopener">Feasibility Testing of the Bionet Sonar Ultrasound Transcutaneous Energy Transmission (UTET) System for Wireless Power and Communication of a LVAD</a>,” <em>Cardiovascular Engineering and Technology</em>, vol. 15, no. 4, pp. 724–737, 2024.
+          <span class="pub-links"><a href="https://drive.google.com/file/d/15oTOABtt4X-g3zGWVfn0divUg4J4YkH2/view" target="_blank" rel="noopener">PDF</a> <a href="https://doi.org/10.1007/s13239-024-00748-9" target="_blank" rel="noopener">DOI</a></span>
+        </p>
       </li>
-      <li class="pub-item" data-type="journal">
+      <li class="pub" id="j6">
         <span class="pub-num">[J6]</span>
-        <div>
-          <a class="pub-title" href="https://doi.org/10.3390/ijms25115647" target="_blank" rel="noopener">Systems Genome: Coordinated Gene Activity Networks, Recurring Coordination Modules, and Genome Homeostasis in Developing Neurons</a>
-          <p class="pub-authors">S. Dhiman, N. Manoj, M. Liput, <strong>A. Sangwan</strong>, J. Diehl, A. Balcerak, S. Sudhakar, J. Augustyniak, J. M. Jornet, Y. Bae, et al.</p>
-          <p class="pub-venue"><span class="pub-type-badge badge-journal">Journal</span> <em>International Journal of Molecular Sciences</em>, vol. 25, no. 11, p. 5647, 2024</p>
-          <div class="pub-links">
-            <a class="pub-link pub-link-pdf" href="https://drive.google.com/file/d/1_1ZjbX6ORHIbiPlcGkrwO3QHig2HxQrG/view" target="_blank" rel="noopener">PDF</a>
-            <a class="pub-link" href="https://doi.org/10.3390/ijms25115647" target="_blank" rel="noopener">MDPI</a>
-            <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TsjzTJYAAAAJ&citation_for_view=TsjzTJYAAAAJ:W7OEmFMy1HYC" target="_blank" rel="noopener">Google Scholar</a>
-          </div>
-        </div>
+        <p>S. Dhiman, N. Manoj, M. Liput, <strong>A. Sangwan</strong>, J. Diehl, A. Balcerak, S. Sudhakar, J. Augustyniak, J. M. Jornet, Y. Bae, et al., “<a class="pub-title" href="https://doi.org/10.3390/ijms25115647" target="_blank" rel="noopener">Systems Genome: Coordinated Gene Activity Networks, Recurring Coordination Modules, and Genome Homeostasis in Developing Neurons</a>,” <em>International Journal of Molecular Sciences</em>, vol. 25, no. 11, p. 5647, 2024.
+          <span class="pub-links"><a href="https://drive.google.com/file/d/1_1ZjbX6ORHIbiPlcGkrwO3QHig2HxQrG/view" target="_blank" rel="noopener">PDF</a> <a href="https://doi.org/10.3390/ijms25115647" target="_blank" rel="noopener">DOI</a></span>
+        </p>
       </li>
-      <li class="pub-item" data-type="other">
-        <span class="pub-num">[O2]</span>
-        <div>
-          <a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TsjzTJYAAAAJ&citation_for_view=TsjzTJYAAAAJ:eQOLeE2rZwMC" target="_blank" rel="noopener">Implantable Biosensor and Communication Node With Plasmonic Nano-Antenna</a>
-          <p class="pub-authors">J. M. Jornet, <strong>A. Sangwan</strong></p>
-          <p class="pub-venue"><span class="pub-type-badge badge-preprint">Patent</span> US Patent Application 18/685,454, 2024</p>
-          <div class="pub-links">
-            <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TsjzTJYAAAAJ&citation_for_view=TsjzTJYAAAAJ:eQOLeE2rZwMC" target="_blank" rel="noopener">Google Scholar</a>
-          </div>
-        </div>
-      </li>
-      </ol>
-    </div>
-
-    <div class="year-group">
-      <h2 class="year-heading">2023</h2>
-      <ol class="pub-list">
-      <li class="pub-item" data-type="journal">
+      <li class="pub" id="j5">
         <span class="pub-num">[J5]</span>
-        <div>
-          <a class="pub-title" href="https://doi.org/10.1109/MNANO.2023.3262105" target="_blank" rel="noopener">Nanonetworking in the Terahertz Band and Beyond</a>
-          <p class="pub-authors">J. M. Jornet, <strong>A. Sangwan</strong></p>
-          <p class="pub-venue"><span class="pub-type-badge badge-journal">Journal</span> <em>IEEE Nanotechnology Magazine</em>, vol. 17, no. 3, pp. 21–31, 2023</p>
-          <div class="pub-links">
-            <a class="pub-link pub-link-pdf" href="https://drive.google.com/file/d/1jJtwZt4V8UAzrnFNl4OGI87H2OAL1Sn9/view" target="_blank" rel="noopener">PDF</a>
-            <a class="pub-link" href="https://doi.org/10.1109/MNANO.2023.3262105" target="_blank" rel="noopener">IEEE Xplore</a>
-            <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TsjzTJYAAAAJ&citation_for_view=TsjzTJYAAAAJ:Tyk-4Ss8FVUC" target="_blank" rel="noopener">Google Scholar</a>
-          </div>
-        </div>
+        <p>J. M. Jornet, <strong>A. Sangwan</strong>, “<a class="pub-title" href="https://doi.org/10.1109/MNANO.2023.3262105" target="_blank" rel="noopener">Nanonetworking in the Terahertz Band and Beyond</a>,” <em>IEEE Nanotechnology Magazine</em>, vol. 17, no. 3, pp. 21–31, 2023.
+          <span class="pub-links"><a href="https://drive.google.com/file/d/1jJtwZt4V8UAzrnFNl4OGI87H2OAL1Sn9/view" target="_blank" rel="noopener">PDF</a> <a href="https://doi.org/10.1109/MNANO.2023.3262105" target="_blank" rel="noopener">DOI</a></span>
+        </p>
       </li>
-      </ol>
-    </div>
-
-    <div class="year-group">
-      <h2 class="year-heading">2022</h2>
-      <ol class="pub-list">
-      <li class="pub-item" data-type="journal">
+      <li class="pub" id="j4">
         <span class="pub-num">[J4]</span>
-        <div>
-          <a class="pub-title" href="https://doi.org/10.1109/JSAC.2022.3214288" target="_blank" rel="noopener">Joint Communication and Bio-Sensing with Plasmonic Nano-Systems to Prevent the Spread of Infectious Diseases in the Internet of Nano-Bio Things</a>
-          <p class="pub-authors"><strong>A. Sangwan</strong>, J. M. Jornet</p>
-          <p class="pub-venue"><span class="pub-type-badge badge-journal">Journal</span> <em>IEEE Journal on Selected Areas in Communications</em>, vol. 40, no. 11, pp. 3271–3284, 2022</p>
-          <div class="pub-links">
-            <a class="pub-link pub-link-pdf" href="https://drive.google.com/file/d/1VrlrYHWukSJTr_MptyOl251C0uEZRc5K/view" target="_blank" rel="noopener">PDF</a>
-            <a class="pub-link" href="https://doi.org/10.1109/JSAC.2022.3214288" target="_blank" rel="noopener">IEEE Xplore</a>
-            <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TsjzTJYAAAAJ&citation_for_view=TsjzTJYAAAAJ:zYLM7Y9cAGgC" target="_blank" rel="noopener">Google Scholar</a>
-          </div>
-        </div>
+        <p><strong>A. Sangwan</strong>, J. M. Jornet, “<a class="pub-title" href="https://doi.org/10.1109/JSAC.2022.3214288" target="_blank" rel="noopener">Joint Communication and Bio-Sensing with Plasmonic Nano-Systems to Prevent the Spread of Infectious Diseases in the Internet of Nano-Bio Things</a>,” <em>IEEE Journal on Selected Areas in Communications</em>, vol. 40, no. 11, pp. 3271–3284, 2022.
+          <span class="pub-links"><a href="https://drive.google.com/file/d/1VrlrYHWukSJTr_MptyOl251C0uEZRc5K/view" target="_blank" rel="noopener">PDF</a> <a href="https://doi.org/10.1109/JSAC.2022.3214288" target="_blank" rel="noopener">DOI</a></span>
+        </p>
       </li>
-      <li class="pub-item" data-type="journal">
+      <li class="pub" id="j3">
         <span class="pub-num">[J3]</span>
-        <div>
-          <a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TsjzTJYAAAAJ&citation_for_view=TsjzTJYAAAAJ:IjCSPb-OGe4C" target="_blank" rel="noopener">Plasmonic Nano-Systems for Joint Communication and Bio-Sensing in the Internet of Nano-Bio Things</a>
-          <p class="pub-authors"><strong>A. Sangwan</strong>, J. M. Jornet</p>
-          <p class="pub-venue"><span class="pub-type-badge badge-journal">Journal</span> <em>IEEE Journal on Selected Areas in Communications</em>, 2022</p>
-          <div class="pub-links">
-            <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TsjzTJYAAAAJ&citation_for_view=TsjzTJYAAAAJ:IjCSPb-OGe4C" target="_blank" rel="noopener">Google Scholar</a>
-          </div>
-        </div>
+        <p><strong>A. Sangwan</strong>, J. M. Jornet, “<a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TsjzTJYAAAAJ&citation_for_view=TsjzTJYAAAAJ:IjCSPb-OGe4C" target="_blank" rel="noopener">Plasmonic Nano-Systems for Joint Communication and Bio-Sensing in the Internet of Nano-Bio Things</a>,” <em>IEEE Journal on Selected Areas in Communications</em>, 2022.
+        </p>
       </li>
-      <li class="pub-item" data-type="other">
-        <span class="pub-num">[O1]</span>
-        <div>
-          <a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TsjzTJYAAAAJ&citation_for_view=TsjzTJYAAAAJ:Y0pCki6q_DkC" target="_blank" rel="noopener">Connecting Optical Communications with Bio-Sensing and Bio-Actuation</a>
-          <p class="pub-authors"><strong>A. Sangwan</strong></p>
-          <p class="pub-venue"><span class="pub-type-badge badge-preprint">Thesis</span> PhD Dissertation, Northeastern University, Boston, MA, 2022</p>
-          <div class="pub-links">
-            <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TsjzTJYAAAAJ&citation_for_view=TsjzTJYAAAAJ:Y0pCki6q_DkC" target="_blank" rel="noopener">Google Scholar</a>
-          </div>
-        </div>
-      </li>
-      </ol>
-    </div>
-
-    <div class="year-group">
-      <h2 class="year-heading">2021</h2>
-      <ol class="pub-list">
-      <li class="pub-item" data-type="journal">
+      <li class="pub" id="j2">
         <span class="pub-num">[J2]</span>
-        <div>
-          <a class="pub-title" href="https://doi.org/10.1016/j.nancom.2021.100363" target="_blank" rel="noopener">Beamforming Optical Antenna Arrays for Nano-Bio Sensing and Actuation Applications</a>
-          <p class="pub-authors"><strong>A. Sangwan</strong>, J. M. Jornet</p>
-          <p class="pub-venue"><span class="pub-type-badge badge-journal">Journal</span> <em>Nano Communication Networks</em>, vol. 29, p. 100363, 2021</p>
-          <div class="pub-links">
-            <a class="pub-link pub-link-pdf" href="https://drive.google.com/file/d/1oZ0W_S13APHU3F1-PMmG4GVU9DmCLVEg/view" target="_blank" rel="noopener">PDF</a>
-            <a class="pub-link" href="https://doi.org/10.1016/j.nancom.2021.100363" target="_blank" rel="noopener">ScienceDirect</a>
-            <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TsjzTJYAAAAJ&citation_for_view=TsjzTJYAAAAJ:2osOgNQ5qMEC" target="_blank" rel="noopener">Google Scholar</a>
-          </div>
-        </div>
+        <p><strong>A. Sangwan</strong>, J. M. Jornet, “<a class="pub-title" href="https://doi.org/10.1016/j.nancom.2021.100363" target="_blank" rel="noopener">Beamforming Optical Antenna Arrays for Nano-Bio Sensing and Actuation Applications</a>,” <em>Nano Communication Networks</em>, vol. 29, p. 100363, 2021.
+          <span class="pub-links"><a href="https://drive.google.com/file/d/1oZ0W_S13APHU3F1-PMmG4GVU9DmCLVEg/view" target="_blank" rel="noopener">PDF</a> <a href="https://doi.org/10.1016/j.nancom.2021.100363" target="_blank" rel="noopener">DOI</a></span>
+        </p>
       </li>
-      <li class="pub-item" data-type="conference">
-        <span class="pub-num">[C4]</span>
-        <div>
-          <a class="pub-title" href="https://doi.org/10.1145/3477206.3477447" target="_blank" rel="noopener">Joint Nanoscale Communication and Sensing Enabled by Plasmonic Nano-Antennas</a>
-          <p class="pub-authors"><strong>A. Sangwan</strong>, J. M. Jornet</p>
-          <p class="pub-venue"><span class="pub-type-badge badge-conference">Conference</span> <em>Proc. 8th ACM International Conference on Nanoscale Computing and Communication (NanoCom)</em>, pp. 1–6, 2021</p>
-          <div class="pub-links">
-            <a class="pub-link pub-link-pdf" href="https://drive.google.com/file/d/16cQWu7KMlANP2ZbtS3gQmGVRkrcrcU5t/view" target="_blank" rel="noopener">PDF</a>
-            <a class="pub-link" href="https://doi.org/10.1145/3477206.3477447" target="_blank" rel="noopener">ACM DL</a>
-            <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TsjzTJYAAAAJ&citation_for_view=TsjzTJYAAAAJ:qjMakFHDy7sC" target="_blank" rel="noopener">Google Scholar</a>
-          </div>
-        </div>
-      </li>
-      </ol>
-    </div>
-
-    <div class="year-group">
-      <h2 class="year-heading">2019</h2>
-      <ol class="pub-list">
-      <li class="pub-item" data-type="journal">
+      <li class="pub" id="j1">
         <span class="pub-num">[J1]</span>
-        <div>
-          <a class="pub-title" href="https://doi.org/10.1109/JPROC.2019.2916055" target="_blank" rel="noopener">Optogenomic Interfaces: Bridging Biological Networks with the Electronic Digital World</a>
-          <p class="pub-authors">J. M. Jornet, Y. Bae, C. R. Handelmann, B. Decker, A. Balcerak, <strong>A. Sangwan</strong>, P. Miao, A. Desai, L. Feng, E. K. Stachowiak, et al.</p>
-          <p class="pub-venue"><span class="pub-type-badge badge-journal">Journal</span> <em>Proceedings of the IEEE</em>, vol. 107, no. 7, pp. 1387–1401, 2019</p>
-          <div class="pub-links">
-            <a class="pub-link pub-link-pdf" href="https://drive.google.com/file/d/1KpSsREy3-tfxhPNDq9AiYLUx2Q7Gb9tr/view" target="_blank" rel="noopener">PDF</a>
-            <a class="pub-link" href="https://doi.org/10.1109/JPROC.2019.2916055" target="_blank" rel="noopener">IEEE Xplore</a>
-            <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TsjzTJYAAAAJ&citation_for_view=TsjzTJYAAAAJ:d1gkVwhDpl0C" target="_blank" rel="noopener">Google Scholar</a>
-          </div>
-        </div>
+        <p>J. M. Jornet, Y. Bae, C. R. Handelmann, B. Decker, A. Balcerak, <strong>A. Sangwan</strong>, P. Miao, A. Desai, L. Feng, E. K. Stachowiak, et al., “<a class="pub-title" href="https://doi.org/10.1109/JPROC.2019.2916055" target="_blank" rel="noopener">Optogenomic Interfaces: Bridging Biological Networks with the Electronic Digital World</a>,” <em>Proceedings of the IEEE</em>, vol. 107, no. 7, pp. 1387–1401, 2019.
+          <span class="pub-links"><a href="https://drive.google.com/file/d/1KpSsREy3-tfxhPNDq9AiYLUx2Q7Gb9tr/view" target="_blank" rel="noopener">PDF</a> <a href="https://doi.org/10.1109/JPROC.2019.2916055" target="_blank" rel="noopener">DOI</a></span>
+        </p>
       </li>
-      <li class="pub-item" data-type="conference">
+      </ol>
+    </section>
+
+    <section class="pub-group" aria-labelledby="h-conference">
+      <h2 class="pub-group-title" id="h-conference">Conference Papers</h2>
+      <ol class="pub-list">
+      <li class="pub" id="c8">
+        <span class="pub-num">[C8]</span>
+        <p><strong>A. Sangwan</strong>, <a class="lab-student" href="team.html#hunter-hanrahan">H. Hanrahan</a>, <a class="lab-student" href="team.html#david-serino">D. Serino</a>, “<a class="pub-title" href="https://doi.org/10.1145/3818305.3830246" target="_blank" rel="noopener">Design and Analysis of Wireless Nano-Optical Antennas for Single-Cell Resolution Sensing and Communication</a>,” <em>Proc. 13th ACM International Conference on Nanoscale Computing and Communication (NanoCom)</em>, St. John's, Canada, 2026.
+          <span class="pub-links"><a href="https://doi.org/10.1145/3818305.3830246" target="_blank" rel="noopener">DOI</a></span>
+        </p>
+      </li>
+      <li class="pub" id="c7">
+        <span class="pub-num">[C7]</span>
+        <p><a class="lab-student" href="team.html#shreya-marri">S. Marri</a>, <strong>A. Sangwan</strong>, “<a class="pub-title" href="https://doi.org/10.1109/SmartNets69662.2026.11604705" target="_blank" rel="noopener">Physics-Based Synthetic Data and On-Device SLM Reasoning for Automated IoT Sensor Fault Detection in Offline Edge Environments</a>,” <em>International Conference on Smart Applications, Communications and Networking (SmartNets)</em>, Rome, Italy, 2026.
+          <span class="pub-links"><a href="https://doi.org/10.1109/SmartNets69662.2026.11604705" target="_blank" rel="noopener">DOI</a></span>
+        </p>
+      </li>
+      <li class="pub" id="c6">
+        <span class="pub-num">[C6]</span>
+        <p><a class="lab-student" href="team.html#andrew-reed">A. Reed</a>, <strong>A. Sangwan</strong>, “<a class="pub-title" href="https://doi.org/10.1109/SmartNets69662.2026.11604917" target="_blank" rel="noopener">Edge Intelligence Using Physics-Based ML Models with LLM Reasoning for Spectrum Sensing</a>,” <em>International Conference on Smart Applications, Communications and Networking (SmartNets)</em>, Rome, Italy, 2026.
+          <span class="pub-links"><a href="https://doi.org/10.1109/SmartNets69662.2026.11604917" target="_blank" rel="noopener">DOI</a></span>
+        </p>
+      </li>
+      <li class="pub" id="c5">
+        <span class="pub-num">[C5]</span>
+        <p><strong>A. Sangwan</strong>, J. Guida, S. Ghosh, J. M. Jornet, “<a class="pub-title" href="https://doi.org/10.1364/TRANSLATIONAL.2026.TS5E.4" target="_blank" rel="noopener">Implantable Acousto-optic Photonic Integrated Circuits for Opto-Bio Applications</a>,” <em>Optica Biophotonics Congress: Biomedical Optics</em>, paper TS5E.4, 2026.
+          <span class="pub-links"><a href="https://doi.org/10.1364/TRANSLATIONAL.2026.TS5E.4" target="_blank" rel="noopener">DOI</a></span>
+        </p>
+      </li>
+      <li class="pub" id="c4">
+        <span class="pub-num">[C4]</span>
+        <p><strong>A. Sangwan</strong>, J. M. Jornet, “<a class="pub-title" href="https://doi.org/10.1145/3477206.3477447" target="_blank" rel="noopener">Joint Nanoscale Communication and Sensing Enabled by Plasmonic Nano-Antennas</a>,” <em>Proc. 8th ACM International Conference on Nanoscale Computing and Communication (NanoCom)</em>, pp. 1–6, 2021.
+          <span class="pub-links"><a href="https://drive.google.com/file/d/16cQWu7KMlANP2ZbtS3gQmGVRkrcrcU5t/view" target="_blank" rel="noopener">PDF</a> <a href="https://doi.org/10.1145/3477206.3477447" target="_blank" rel="noopener">DOI</a></span>
+        </p>
+      </li>
+      <li class="pub" id="c3">
         <span class="pub-num">[C3]</span>
-        <div>
-          <a class="pub-title" href="https://doi.org/10.1109/NEWCAS44328.2019.8961250" target="_blank" rel="noopener">CDM-Based 4-Channel Digital Beamforming Transmitter Using a Single DAC</a>
-          <p class="pub-authors"><strong>A. Sangwan</strong>, R. Ma, B. Wang, K. Kim, K. Parsons, T. Koike-Akino, P. Wang, P. Orlik, K. Teo, T. Kuriyama, et al.</p>
-          <p class="pub-venue"><span class="pub-type-badge badge-conference">Conference</span> <em>IEEE 17th International New Circuits and Systems Conference (NEWCAS)</em>, pp. 1–4, 2019</p>
-          <div class="pub-links">
-            <a class="pub-link pub-link-pdf" href="https://drive.google.com/file/d/1QledMHFmyu_ByvJO2gdbKodbiqW-76Mw/view" target="_blank" rel="noopener">PDF</a>
-            <a class="pub-link" href="https://doi.org/10.1109/NEWCAS44328.2019.8961250" target="_blank" rel="noopener">IEEE Xplore</a>
-            <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TsjzTJYAAAAJ&citation_for_view=TsjzTJYAAAAJ:9yKSN-GCB0IC" target="_blank" rel="noopener">Google Scholar</a>
-          </div>
-        </div>
+        <p><strong>A. Sangwan</strong>, R. Ma, B. Wang, K. Kim, K. Parsons, T. Koike-Akino, P. Wang, P. Orlik, K. Teo, T. Kuriyama, et al., “<a class="pub-title" href="https://doi.org/10.1109/NEWCAS44328.2019.8961250" target="_blank" rel="noopener">CDM-Based 4-Channel Digital Beamforming Transmitter Using a Single DAC</a>,” <em>IEEE 17th International New Circuits and Systems Conference (NEWCAS)</em>, pp. 1–4, 2019.
+          <span class="pub-links"><a href="https://drive.google.com/file/d/1QledMHFmyu_ByvJO2gdbKodbiqW-76Mw/view" target="_blank" rel="noopener">PDF</a> <a href="https://doi.org/10.1109/NEWCAS44328.2019.8961250" target="_blank" rel="noopener">DOI</a></span>
+        </p>
       </li>
-      </ol>
-    </div>
-
-    <div class="year-group">
-      <h2 class="year-heading">2018</h2>
-      <ol class="pub-list">
-      <li class="pub-item" data-type="conference">
+      <li class="pub" id="c2">
         <span class="pub-num">[C2]</span>
-        <div>
-          <a class="pub-title" href="https://doi.org/10.1109/SPAWC.2018.8446015" target="_blank" rel="noopener">Increasing the Communication Distance Between Nano-Biosensing Implants and Wearable Devices</a>
-          <p class="pub-authors"><strong>A. Sangwan</strong>, H. Pandey, P. Johari, J. M. Jornet</p>
-          <p class="pub-venue"><span class="pub-type-badge badge-conference">Conference</span> <em>IEEE 19th International Workshop on Signal Processing Advances in Wireless Communications (SPAWC)</em>, pp. 1–5, 2018</p>
-          <div class="pub-links">
-            <a class="pub-link pub-link-pdf" href="https://drive.google.com/file/d/1s9JnJt6zcwdBDLguzoD9C9J_vqmZIU1a/view" target="_blank" rel="noopener">PDF</a>
-            <a class="pub-link" href="https://doi.org/10.1109/SPAWC.2018.8446015" target="_blank" rel="noopener">IEEE Xplore</a>
-            <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TsjzTJYAAAAJ&citation_for_view=TsjzTJYAAAAJ:u5HHmVD_uO8C" target="_blank" rel="noopener">Google Scholar</a>
-          </div>
-        </div>
+        <p><strong>A. Sangwan</strong>, H. Pandey, P. Johari, J. M. Jornet, “<a class="pub-title" href="https://doi.org/10.1109/SPAWC.2018.8446015" target="_blank" rel="noopener">Increasing the Communication Distance Between Nano-Biosensing Implants and Wearable Devices</a>,” <em>IEEE 19th International Workshop on Signal Processing Advances in Wireless Communications (SPAWC)</em>, pp. 1–5, 2018.
+          <span class="pub-links"><a href="https://drive.google.com/file/d/1s9JnJt6zcwdBDLguzoD9C9J_vqmZIU1a/view" target="_blank" rel="noopener">PDF</a> <a href="https://doi.org/10.1109/SPAWC.2018.8446015" target="_blank" rel="noopener">DOI</a></span>
+        </p>
       </li>
-      </ol>
-    </div>
-
-    <div class="year-group">
-      <h2 class="year-heading">2017</h2>
-      <ol class="pub-list">
-      <li class="pub-item" data-type="conference">
+      <li class="pub" id="c1">
         <span class="pub-num">[C1]</span>
-        <div>
-          <a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TsjzTJYAAAAJ&citation_for_view=TsjzTJYAAAAJ:u-x6o8ySG0sC" target="_blank" rel="noopener">Nanophotonics and Optogenetics — A Novel Combination Towards Precise Stem Cell Regulation</a>
-          <p class="pub-authors">A. Desai, C. Handelmann, K. Harikrishnan, B. Decker, <strong>A. Sangwan</strong>, P. Miao, M. K. Stachowiak, J. Jornet, L. Feng, Y. Bae</p>
-          <p class="pub-venue"><span class="pub-type-badge badge-conference">Abstract</span> <em>Molecular Biology of the Cell (ASCB Annual Meeting)</em>, vol. 28, 2017</p>
-          <div class="pub-links">
-            <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TsjzTJYAAAAJ&citation_for_view=TsjzTJYAAAAJ:u-x6o8ySG0sC" target="_blank" rel="noopener">Google Scholar</a>
-          </div>
-        </div>
+        <p>A. Desai, C. Handelmann, K. Harikrishnan, B. Decker, <strong>A. Sangwan</strong>, P. Miao, M. K. Stachowiak, J. Jornet, L. Feng, Y. Bae, “<a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TsjzTJYAAAAJ&citation_for_view=TsjzTJYAAAAJ:u-x6o8ySG0sC" target="_blank" rel="noopener">Nanophotonics and Optogenetics — A Novel Combination Towards Precise Stem Cell Regulation</a>,” <em>Molecular Biology of the Cell (ASCB Annual Meeting)</em>, vol. 28, 2017 (abstract).
+        </p>
       </li>
       </ol>
-    </div>
+    </section>
+
+    <section class="pub-group" aria-labelledby="h-other">
+      <h2 class="pub-group-title" id="h-other">Patents &amp; Theses</h2>
+      <ol class="pub-list">
+      <li class="pub" id="o2">
+        <span class="pub-num">[O2]</span>
+        <p>J. M. Jornet, <strong>A. Sangwan</strong>, “<a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TsjzTJYAAAAJ&citation_for_view=TsjzTJYAAAAJ:eQOLeE2rZwMC" target="_blank" rel="noopener">Implantable Biosensor and Communication Node With Plasmonic Nano-Antenna</a>,” US Patent Application 18/685,454, 2024.
+        </p>
+      </li>
+      <li class="pub" id="o1">
+        <span class="pub-num">[O1]</span>
+        <p><strong>A. Sangwan</strong>, “<a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=TsjzTJYAAAAJ&citation_for_view=TsjzTJYAAAAJ:Y0pCki6q_DkC" target="_blank" rel="noopener">Connecting Optical Communications with Bio-Sensing and Bio-Actuation</a>,” PhD Dissertation, Northeastern University, Boston, MA, 2022.
+        </p>
+      </li>
+      </ol>
+    </section>
 
    </div>
   </section>
@@ -530,23 +307,62 @@
   </footer>
 
   <script src="../js/main.js"></script>
+  <!-- BibTeX for each entry, keyed by the entry's id. Add a new key when you add a paper. -->
   <script>
-    // Publication type filter
-    (function () {
-      const buttons = document.querySelectorAll('.pub-filter');
-      const items = document.querySelectorAll('.pub-item');
-      const groups = document.querySelectorAll('.year-group');
-      buttons.forEach(function (btn) {
-        const f = btn.dataset.filter;
-        const n = f === 'all' ? items.length : document.querySelectorAll('.pub-item[data-type="' + f + '"]').length;
-        btn.insertAdjacentHTML('beforeend', ' <span class="count">' + n + '</span>');
-        btn.addEventListener('click', function () {
-          buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
-          items.forEach(function (it) { it.hidden = f !== 'all' && it.dataset.type !== f; });
-          groups.forEach(function (g) { g.hidden = !g.querySelector('.pub-item:not([hidden])'); });
-        });
+    const BIB = {
+      "j9": "@article{sangwan2026implantable,\n  author    = {Sangwan, A. and Guida, J. and Ghosh, S. and Jornet, J. M.},\n  title     = {Implantable Integrated Nanophotonic Beamforming Systems for Biological Applications},\n  journal   = {IEEE Transactions on Molecular, Biological, and Multi-Scale Communications},\n  volume    = {12},\n  pages     = {240--252},\n  year      = {2026},\n  doi       = {10.1109/TMBMC.2025.3647234}\n}",
+      "j8": "@article{sangwan2025from,\n  author    = {Sangwan, A. and Sen, P. and Singh, A. and Zaman, S. and Zhou, Y. and Medley, M.},\n  title     = {From Cloud to Edge: Enabling Offline IoT With Small-Scale Language Models},\n  journal   = {IEEE Internet of Things Magazine},\n  year      = {2025},\n  doi       = {10.1109/MIOT.2025.3608631}\n}",
+      "j7": "@article{monreal2024feasibility,\n  author    = {Monreal, G. and Koenig, S. C. and Sangwan, A. and Guida, R. and Huang, J. and Demirors, E. and Melodia, T. and Jimenez, J. H. and Slaughter, M. S.},\n  title     = {Feasibility Testing of the Bionet Sonar Ultrasound Transcutaneous Energy Transmission (UTET) System for Wireless Power and Communication of a LVAD},\n  journal   = {Cardiovascular Engineering and Technology},\n  volume    = {15},\n  number    = {4},\n  pages     = {724--737},\n  year      = {2024},\n  doi       = {10.1007/s13239-024-00748-9}\n}",
+      "j6": "@article{dhiman2024systems,\n  author    = {Dhiman, S. and Manoj, N. and Liput, M. and Sangwan, A. and Diehl, J. and Balcerak, A. and Sudhakar, S. and Augustyniak, J. and Jornet, J. M. and Bae, Y. and others},\n  title     = {Systems Genome: Coordinated Gene Activity Networks, Recurring Coordination Modules, and Genome Homeostasis in Developing Neurons},\n  journal   = {International Journal of Molecular Sciences},\n  volume    = {25},\n  number    = {11},\n  pages     = {5647},\n  year      = {2024},\n  doi       = {10.3390/ijms25115647}\n}",
+      "j5": "@article{jornet2023nanonetworking,\n  author    = {Jornet, J. M. and Sangwan, A.},\n  title     = {Nanonetworking in the Terahertz Band and Beyond},\n  journal   = {IEEE Nanotechnology Magazine},\n  volume    = {17},\n  number    = {3},\n  pages     = {21--31},\n  year      = {2023},\n  doi       = {10.1109/MNANO.2023.3262105}\n}",
+      "j4": "@article{sangwan2022joint,\n  author    = {Sangwan, A. and Jornet, J. M.},\n  title     = {Joint Communication and Bio-Sensing with Plasmonic Nano-Systems to Prevent the Spread of Infectious Diseases in the Internet of Nano-Bio Things},\n  journal   = {IEEE Journal on Selected Areas in Communications},\n  volume    = {40},\n  number    = {11},\n  pages     = {3271--3284},\n  year      = {2022},\n  doi       = {10.1109/JSAC.2022.3214288}\n}",
+      "j3": "@article{sangwan2022plasmonic,\n  author    = {Sangwan, A. and Jornet, J. M.},\n  title     = {Plasmonic Nano-Systems for Joint Communication and Bio-Sensing in the Internet of Nano-Bio Things},\n  journal   = {IEEE Journal on Selected Areas in Communications},\n  year      = {2022}\n}",
+      "j2": "@article{sangwan2021beamforming,\n  author    = {Sangwan, A. and Jornet, J. M.},\n  title     = {Beamforming Optical Antenna Arrays for Nano-Bio Sensing and Actuation Applications},\n  journal   = {Nano Communication Networks},\n  volume    = {29},\n  pages     = {100363},\n  year      = {2021},\n  doi       = {10.1016/j.nancom.2021.100363}\n}",
+      "j1": "@article{jornet2019optogenomic,\n  author    = {Jornet, J. M. and Bae, Y. and Handelmann, C. R. and Decker, B. and Balcerak, A. and Sangwan, A. and Miao, P. and Desai, A. and Feng, L. and Stachowiak, E. K. and others},\n  title     = {Optogenomic Interfaces: Bridging Biological Networks with the Electronic Digital World},\n  journal   = {Proceedings of the IEEE},\n  volume    = {107},\n  number    = {7},\n  pages     = {1387--1401},\n  year      = {2019},\n  doi       = {10.1109/JPROC.2019.2916055}\n}",
+      "c8": "@inproceedings{sangwan2026design,\n  author    = {Sangwan, A. and Hanrahan, H. and Serino, D.},\n  title     = {Design and Analysis of Wireless Nano-Optical Antennas for Single-Cell Resolution Sensing and Communication},\n  booktitle = {Proceedings of the 13th ACM International Conference on Nanoscale Computing and Communication (NanoCom)},\n  year      = {2026},\n  doi       = {10.1145/3818305.3830246}\n}",
+      "c7": "@inproceedings{marri2026physicsbased,\n  author    = {Marri, S. and Sangwan, A.},\n  title     = {Physics-Based Synthetic Data and On-Device SLM Reasoning for Automated IoT Sensor Fault Detection in Offline Edge Environments},\n  booktitle = {International Conference on Smart Applications, Communications and Networking (SmartNets)},\n  year      = {2026},\n  doi       = {10.1109/SmartNets69662.2026.11604705}\n}",
+      "c6": "@inproceedings{reed2026edge,\n  author    = {Reed, A. and Sangwan, A.},\n  title     = {Edge Intelligence Using Physics-Based ML Models with LLM Reasoning for Spectrum Sensing},\n  booktitle = {International Conference on Smart Applications, Communications and Networking (SmartNets)},\n  year      = {2026},\n  doi       = {10.1109/SmartNets69662.2026.11604917}\n}",
+      "c5": "@inproceedings{sangwan2026implantable,\n  author    = {Sangwan, A. and Guida, J. and Ghosh, S. and Jornet, J. M.},\n  title     = {Implantable Acousto-optic Photonic Integrated Circuits for Opto-Bio Applications},\n  booktitle = {Optica Biophotonics Congress: Biomedical Optics},\n  year      = {2026},\n  doi       = {10.1364/TRANSLATIONAL.2026.TS5E.4}\n}",
+      "c4": "@inproceedings{sangwan2021joint,\n  author    = {Sangwan, A. and Jornet, J. M.},\n  title     = {Joint Nanoscale Communication and Sensing Enabled by Plasmonic Nano-Antennas},\n  booktitle = {Proceedings of the 8th ACM International Conference on Nanoscale Computing and Communication (NanoCom)},\n  pages     = {1--6},\n  year      = {2021},\n  doi       = {10.1145/3477206.3477447}\n}",
+      "c3": "@inproceedings{sangwan2019cdmbased,\n  author    = {Sangwan, A. and Ma, R. and Wang, B. and Kim, K. and Parsons, K. and Koike-Akino, T. and Wang, P. and Orlik, P. and Teo, K. and Kuriyama, T. and others},\n  title     = {CDM-Based 4-Channel Digital Beamforming Transmitter Using a Single DAC},\n  booktitle = {IEEE 17th International New Circuits and Systems Conference (NEWCAS)},\n  pages     = {1--4},\n  year      = {2019},\n  doi       = {10.1109/NEWCAS44328.2019.8961250}\n}",
+      "c2": "@inproceedings{sangwan2018increasing,\n  author    = {Sangwan, A. and Pandey, H. and Johari, P. and Jornet, J. M.},\n  title     = {Increasing the Communication Distance Between Nano-Biosensing Implants and Wearable Devices},\n  booktitle = {IEEE 19th International Workshop on Signal Processing Advances in Wireless Communications (SPAWC)},\n  pages     = {1--5},\n  year      = {2018},\n  doi       = {10.1109/SPAWC.2018.8446015}\n}",
+      "c1": "@inproceedings{desai2017nanophotonics,\n  author    = {Desai, A. and Handelmann, C. and Harikrishnan, K. and Decker, B. and Sangwan, A. and Miao, P. and Stachowiak, M. K. and Jornet, J. and Feng, L. and Bae, Y.},\n  title     = {Nanophotonics and Optogenetics --- A Novel Combination Towards Precise Stem Cell Regulation},\n  booktitle = {Molecular Biology of the Cell (ASCB Annual Meeting)},\n  volume    = {28},\n  year      = {2017}\n}",
+      "o2": "@misc{jornet2024implantable,\n  author    = {Jornet, J. M. and Sangwan, A.},\n  title     = {Implantable Biosensor and Communication Node With Plasmonic Nano-Antenna},\n  note      = {US Patent Application 18/685,454},\n  year      = {2024}\n}",
+      "o1": "@phdthesis{sangwan2022connecting,\n  author    = {Sangwan, A.},\n  title     = {Connecting Optical Communications with Bio-Sensing and Bio-Actuation},\n  school    = {Northeastern University},\n  year      = {2022}\n}"
+};
+    document.querySelectorAll('li.pub').forEach(function (li) {
+      const bib = BIB[li.id];
+      if (!bib) return;
+      let links = li.querySelector('.pub-links');
+      if (!links) {
+        links = document.createElement('span');
+        links.className = 'pub-links';
+        li.querySelector('p').appendChild(links);
+      }
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'bib-btn';
+      btn.textContent = 'BibTeX';
+      btn.setAttribute('aria-expanded', 'false');
+      const block = document.createElement('pre');
+      block.className = 'bib-block';
+      block.hidden = true;
+      block.textContent = bib;
+      btn.addEventListener('click', function () {
+        const open = block.hidden;
+        block.hidden = !open;
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open && navigator.clipboard) {
+          navigator.clipboard.writeText(bib).then(function () {
+            btn.textContent = 'BibTeX copied';
+            setTimeout(function () { btn.textContent = 'BibTeX'; }, 1800);
+          }).catch(function () {});
+        }
       });
-    })();
+      links.appendChild(btn);
+      li.appendChild(block);
+    });
   </script>
+
 </body>
 </html>

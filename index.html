@@ -6,33 +6,45 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NanoWireless Lab | SUNY Polytechnic Institute</title>
   <meta name="description"
-    content="NanoWireless Lab at SUNY Polytechnic Institute builds the wireless links that let tiny devices communicate, power up, and heal inside the body: nano-antennas, implantable photonic chips, wireless power, and on-device AI." />
+    content="NanoWireless Lab at SUNY Polytechnic Institute builds nanoscale devices for biology and next-generation wireless: nano-antennas, implantable photonic chips, wireless power, and on-device AI." />
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="NanoWireless Lab" />
   <meta property="og:title" content="NanoWireless Lab | SUNY Polytechnic Institute" />
-  <meta property="og:description" content="NanoWireless Lab at SUNY Polytechnic Institute builds the wireless links that let tiny devices communicate, power up, and heal inside the body: nano-antennas, implantable photonic chips, wireless power, and on-device AI." />
+  <meta property="og:description" content="NanoWireless Lab at SUNY Polytechnic Institute builds nanoscale devices for biology and next-generation wireless: nano-antennas, implantable photonic chips, wireless power, and on-device AI." />
   <meta property="og:url" content="https://nanowirelesslab.com/" />
   <meta property="og:image" content="https://nanowirelesslab.com/images/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="NanoWireless Lab, SUNY Polytechnic Institute" />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" />
+  <script>
+    // Apply the saved or system theme before first paint (avoids a white flash in dark mode)
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('nanowireless_theme'); } catch (e) {}
+      if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="css/style.css" />
   <style>
-    /* SUNY Poly official colors: PMS 288 blue, PMS 124 gold */
+    /* Homepage layout: navy hero (thesis + featured figure), quiet light sections, navy team band.
+       Colours and fonts come from css/style.css (SUNY Poly tokens). */
     :root {
-      --suny-blue: #1E376C;
-      --suny-navy: #142749;
-      --suny-gold: #EBAB21;
-      --gold-text: #8A5F00;
       --wrap: 1180px;
+      --dg-ink: var(--suny-blue);
+      --plate: #FFFFFF;
     }
 
     [data-theme="dark"] {
-      --gold-text: #EBAB21;
+      --dg-ink: var(--blue);
     }
 
     .wrap {
@@ -66,21 +78,20 @@
 
     .section-title {
       font-family: var(--font-serif);
-      font-size: clamp(1.7rem, 2.8vw, 2.4rem);
+      font-size: clamp(1.9rem, 3.2vw, 2.7rem);
       font-weight: 500;
-      line-height: 1.2;
+      line-height: 1.15;
       letter-spacing: -0.01em;
       color: var(--text-dark);
-      max-width: 820px;
       margin-bottom: 1rem;
+      text-wrap: balance;
     }
 
     .section-lead {
-      font-size: 1rem;
+      font-size: 1.02rem;
       line-height: 1.8;
       color: var(--text-mute);
-      max-width: 720px;
-      margin-bottom: 2.75rem;
+      max-width: 62ch;
     }
 
     .btn {
@@ -129,10 +140,8 @@
     }
 
     .text-link {
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+      font-size: 0.9rem;
+      font-weight: 600;
       color: var(--gold-text);
     }
 
@@ -156,41 +165,43 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(100deg, rgba(20, 39, 73, 0.97) 0%, rgba(20, 39, 73, 0.9) 50%, rgba(30, 55, 108, 0.74) 100%);
-      z-index: 0;
-    }
-
-    #hero-canvas {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
+      background: linear-gradient(100deg, rgba(20, 39, 73, 0.97) 0%, rgba(20, 39, 73, 0.93) 55%, rgba(30, 55, 108, 0.86) 100%);
     }
 
     .hero .wrap {
       position: relative;
-      z-index: 2;
-      padding-top: 6rem;
-      padding-bottom: 5rem;
+      padding-top: 4.5rem;
+      padding-bottom: 3rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-copy {
+      min-width: 0;
     }
 
     .hero-eyebrow {
       font-size: 0.78rem;
       font-weight: 600;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--suny-gold);
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.4rem;
     }
 
     .hero h1 {
       font-family: var(--font-serif);
-      font-size: clamp(2.2rem, 4.4vw, 3.7rem);
+      font-size: clamp(2.2rem, 3.7vw, 3.3rem);
       font-weight: 500;
       line-height: 1.12;
       letter-spacing: -0.015em;
-      max-width: 940px;
-      margin-bottom: 1.75rem;
+      margin-bottom: 1.5rem;
+      text-wrap: balance;
     }
 
     .hero h1 em {
@@ -198,28 +209,137 @@
     }
 
     .hero-desc {
-      max-width: 700px;
+      max-width: 58ch;
       font-size: 1.05rem;
       line-height: 1.8;
       color: rgba(255, 255, 255, 0.85);
-      margin-bottom: 2.25rem;
+      margin-bottom: 2rem;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 1rem;
-      margin-bottom: 3.5rem;
+    }
+
+    .hero-pi {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-top: 2.25rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      max-width: 34rem;
+    }
+
+    .hero-pi:hover {
+      color: #fff;
+    }
+
+    .hero-pi img {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      box-shadow: 0 0 0 2px var(--suny-gold);
+      flex-shrink: 0;
+    }
+
+    .hero-pi-text {
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .hero-pi-text strong {
+      display: block;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #fff;
+      transition: var(--transition);
+    }
+
+    .hero-pi:hover strong {
+      color: var(--suny-gold);
+    }
+
+    /* Featured figure, with slow signal rings spreading out from the chip */
+    .hero-figure {
+      position: relative;
+      min-width: 0;
+    }
+
+    .hero-waves {
+      position: absolute;
+      left: 50%;
+      top: 47%;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+    }
+
+    .hero-waves span {
+      position: absolute;
+      left: -260px;
+      top: -260px;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(235, 171, 33, 0.55);
+      opacity: 0;
+      transform: scale(0.2);
+      animation: ripple 7.5s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+    }
+
+    .hero-waves span:nth-child(2) {
+      animation-delay: 2.5s;
+    }
+
+    .hero-waves span:nth-child(3) {
+      animation-delay: 5s;
+    }
+
+    @keyframes ripple {
+      0% { opacity: 0; transform: scale(0.2); }
+      15% { opacity: 0.7; }
+      100% { opacity: 0; transform: scale(1.35); }
+    }
+
+    .hero .system-diagram {
+      max-width: 540px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .hero .dg-ring { stroke: rgba(255, 255, 255, 0.45); }
+    .hero .dg-ring-label { fill: rgba(255, 255, 255, 0.6); }
+    .hero .dg-node circle { fill: var(--suny-navy); stroke: rgba(255, 255, 255, 0.75); }
+    .hero .dg-node .ico { stroke: #FFFFFF; }
+    .hero .dg-node .ico-fill { fill: #FFFFFF; }
+    .hero .dg-verb { fill: #FFFFFF; }
+    .hero .dg-sub { fill: rgba(255, 255, 255, 0.7); }
+    .hero .dg-node:hover .dg-verb,
+    .hero .dg-node:focus-visible .dg-verb { fill: var(--suny-gold); }
+
+    .hero-fig-note {
+      position: relative;
+      margin-top: 0.75rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.6);
     }
 
     .hero-apps {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.75rem 2rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.2);
-      font-size: 0.82rem;
+      gap: 0.6rem 2rem;
+      margin-top: 3rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 0.85rem;
       color: rgba(255, 255, 255, 0.8);
     }
 
@@ -238,202 +358,329 @@
       vertical-align: middle;
     }
 
-    /* ── APPROACH ── */
-    .approach-band {
-      padding: 5rem 0;
+    /* ── PUBLISHED IN ── */
+    .venues {
       background: var(--bg-white);
       border-bottom: 1px solid var(--border);
     }
 
-    .approach {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border-top: 3px solid var(--suny-blue);
-    }
-
-    [data-theme="dark"] .approach {
-      border-top-color: var(--suny-gold);
-    }
-
-    .step {
-      padding: 2rem 2rem 1.5rem 0;
+    .venues-inner {
       display: flex;
-      flex-direction: column;
-      color: inherit;
+      align-items: baseline;
+      gap: 1rem 2rem;
+      padding-top: 1.4rem;
+      padding-bottom: 1.4rem;
     }
 
-    .step + .step {
-      padding-left: 2rem;
-      border-left: 1px solid var(--border);
-    }
-
-    .step:hover {
-      color: inherit;
-    }
-
-    .step:hover .step-verb {
-      color: var(--gold-text);
-    }
-
-    .step-num {
-      font-size: 0.75rem;
+    .venues-label {
+      flex-shrink: 0;
+      font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.16em;
-      color: var(--gold-text);
-      margin-bottom: 0.75rem;
-    }
-
-    .step-verb {
-      font-family: var(--font-serif);
-      font-size: 2rem;
-      font-weight: 500;
-      color: var(--suny-blue);
-      margin-bottom: 0.75rem;
-      transition: var(--transition);
-    }
-
-    [data-theme="dark"] .step-verb {
-      color: var(--text-dark);
-    }
-
-    .step-desc {
-      font-size: 0.95rem;
-      line-height: 1.7;
-      color: var(--text-mid);
-      margin-bottom: 1.25rem;
-    }
-
-    .step-enables {
-      margin-top: auto;
-      font-size: 0.82rem;
+      text-transform: uppercase;
       color: var(--text-mute);
     }
 
-    .step-enables b {
-      display: block;
-      font-size: 0.68rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
+    .venues-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1.6rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.02rem;
       color: var(--text-dark);
-      margin-bottom: 0.2rem;
     }
 
-    /* ── SELECTED WORK ── */
-    .work-band {
-      padding: 5rem 0;
+    .venues-list li::before {
+      content: '◆';
+      font-style: normal;
+      font-size: 0.5rem;
+      color: var(--suny-gold);
+      margin-right: 0.6rem;
+      vertical-align: middle;
+    }
+
+    /* ── APPROACH ── */
+    .approach-band {
+      padding: 5.5rem 0 5rem;
       background: var(--bg);
       border-bottom: 1px solid var(--border);
     }
 
-    .work-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 2rem;
-      margin-bottom: 2.5rem;
+    .approach-band {
+      scroll-margin-top: 64px;
     }
 
-    .work-head .section-title {
-      margin-bottom: 0;
-    }
-
-    .work-grid {
+    .approach-head {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 3rem;
+      align-items: center;
+      margin-bottom: 0;
+      align-items: end;
     }
 
-    .work-card {
-      background: var(--bg-card-subtle);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      color: inherit;
+    .approach-head > div {
+      min-width: 0;
+    }
+
+    .approach-head .section-lead + .section-lead {
+      margin-top: 1rem;
+    }
+
+    /* Where it applies: three scales, each linking to the research areas behind it */
+    .apps { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+    .apps-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-dark); margin-bottom: 1.25rem; }
+    .apps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+    .app { min-width: 0; padding-left: 1.1rem; border-left: 3px solid var(--suny-gold); }
+    .app h4 { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 500; color: var(--text-dark); margin-bottom: 0.4rem; }
+    .app p { font-size: 0.93rem; line-height: 1.65; color: var(--text-mid); }
+    .app-links { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; margin-top: 0.75rem; }
+    .app-links a { font-size: 0.84rem; font-weight: 600; color: var(--gold-text); }
+    .app-links a::after { content: ' →'; }
+    .app-links a:hover { color: var(--blue); }
+    @media (max-width: 860px) { .apps-grid { grid-template-columns: 1fr; gap: 1.5rem; } .apps { margin-top: 2.5rem; } }
+
+    /* Names that link to the person's card on the Team page */
+    .person-link { color: inherit; text-decoration: underline; text-decoration-color: var(--suny-gold); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+    .person-link:hover { color: var(--gold-text); }
+    .team-band .person-link:hover { color: var(--suny-gold); }
+
+    .system-diagram {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .dg-ring {
+      fill: none;
+      stroke: var(--text-faint);
+      stroke-width: 1;
+      stroke-dasharray: 2 5;
+      opacity: 0.7;
+    }
+
+    .dg-ring-label {
+      fill: var(--text-mute);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+    }
+
+    .dg-link {
+      fill: none;
+      stroke: var(--suny-gold);
+      stroke-width: 1.6;
+      stroke-dasharray: 3 6;
+      animation: flow 1.6s linear infinite;
+    }
+
+    @keyframes flow {
+      to { stroke-dashoffset: -18; }
+    }
+
+    .dg-hub {
+      fill: var(--suny-blue);
+      stroke: var(--suny-gold);
+      stroke-width: 2;
+    }
+
+    .dg-hub-title {
+      fill: #FFFFFF;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 500;
+    }
+
+    .dg-hub-sub {
+      fill: rgba(255, 255, 255, 0.75);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .dg-node circle {
+      fill: var(--bg-white);
+      stroke: var(--dg-ink);
+      stroke-width: 1.5;
       transition: var(--transition);
     }
 
-    .work-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
-      color: inherit;
+    .dg-node .ico {
+      fill: none;
+      stroke: var(--dg-ink);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
-    .work-art {
-      display: block;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: contain;
-      padding: 0.75rem;
-      background: #fff;
+    .dg-node .ico-fill {
+      fill: var(--dg-ink);
+      stroke: none;
+    }
+
+    .dg-node:hover circle,
+    .dg-node:focus-visible circle {
+      stroke: var(--suny-gold);
+      stroke-width: 2.5;
+    }
+
+    .dg-node:focus {
+      outline: none;
+    }
+
+    .dg-verb {
+      fill: var(--text-dark);
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 500;
+    }
+
+    .dg-sub {
+      fill: var(--text-mute);
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+    }
+
+    /* ── RESEARCH AREAS (one per research direction) ── */
+    .area { padding: 4.5rem 0; background: var(--bg-white); border-bottom: 1px solid var(--border); scroll-margin-top: 64px; }
+    .area:nth-of-type(even) { background: var(--bg); }
+
+    /* Four research areas with one shared layout: text and questions beside a paper figure,
+       then key papers and student projects. Colours and fonts come from css/style.css. */
+    :root { --icon-ink: var(--suny-blue); }
+    [data-theme="dark"] { --icon-ink: var(--blue); }
+
+    .area { scroll-margin-top: 70px; }
+
+    /* Icons reused from the homepage system diagram */
+    .area-badge {
+      width: 52px; height: 52px; flex-shrink: 0;
+      border-radius: 50%;
+      border: 1.5px solid var(--icon-ink);
+      background: var(--bg-white);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .area-icon { width: 26px; height: 26px; display: block; }
+    .area-icon .ico { fill: none; stroke: var(--icon-ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .area-icon .ico-fill { fill: var(--icon-ink); }
+
+    /* Area heading */
+    .area-head { display: flex; align-items: center; gap: 1.1rem; margin-bottom: 2.25rem; }
+    .area-eyebrow { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-text); margin-bottom: 0.3rem; }
+    .area-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--text-dark);
+      text-wrap: balance;
+    }
+
+    .area-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 3.5rem; align-items: start; }
+    .area-text, .area-figure { min-width: 0; }
+    .area-body p { font-size: 1rem; line-height: 1.8; color: var(--text-mid); max-width: 62ch; }
+    .area-body p + p { margin-top: 1rem; }
+    .area-body strong { color: var(--text-dark); }
+
+    .area-enables { margin-top: 1.5rem; font-size: 0.92rem; color: var(--text-mute); }
+    .area-enables b { display: block; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-dark); margin-bottom: 0.15rem; }
+
+    .area-list { margin-top: 2rem; }
+    .area-list h3 {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--text-dark);
+      padding-bottom: 0.6rem; margin-bottom: 0.25rem;
+      border-bottom: 2px solid var(--suny-gold);
+    }
+    .area-list ol, .area-list ul { list-style: none; }
+    .area-list li { padding: 0.65rem 0; border-bottom: 1px solid var(--border-lt); font-size: 0.93rem; line-height: 1.6; color: var(--text-mid); }
+    .question-list { counter-reset: q; }
+    .question-list li { display: grid; grid-template-columns: 1.75rem 1fr; counter-increment: q; }
+    .question-list li::before { content: counter(q) "."; font-weight: 700; color: var(--gold-text); font-variant-numeric: tabular-nums; }
+
+    /* Figure on the same white plate used on the homepage */
+    .area-figure { border: 1px solid var(--border); background: var(--bg-card-subtle); }
+    .area-plate { background: var(--plate); border-bottom: 3px solid var(--suny-gold); padding: 1.25rem; display: flex; justify-content: center; }
+    .area-plate img { display: block; max-width: 100%; max-height: 360px; width: auto; height: auto; object-fit: contain; }
+    .area-figure figcaption { padding: 0.9rem 1.1rem 1rem; font-size: 0.86rem; line-height: 1.6; color: var(--text-mute); }
+    .area-figure figcaption a { color: var(--gold-text); font-weight: 600; }
+    .area-figure figcaption a:hover { color: var(--blue); }
+
+    .area-foot { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 3.5rem; align-items: start; }
+    .area-foot > * { min-width: 0; }
+    .paper-list a { color: var(--text-dark); font-weight: 500; }
+    .paper-list a:hover { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+    .kp-num { font-size: 0.82rem; font-weight: 700; color: var(--gold-text); margin-right: 0.2rem; }
+    .kp-venue { display: block; font-size: 0.84rem; font-style: italic; color: var(--text-mute); }
+    .student-list strong { display: block; color: var(--text-dark); font-weight: 600; }
+
+
+    .area-q { margin-top: 2rem; }
+    .area-q summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--text-dark);
+      padding-bottom: 0.6rem;
+      border-bottom: 2px solid var(--suny-gold);
+    }
+    .area-q summary::-webkit-details-marker { display: none; }
+    .area-q summary::after { content: '+'; font-size: 1.1rem; font-weight: 500; color: var(--gold-text); letter-spacing: 0; }
+    .area-q[open] summary::after { content: '−'; }
+    .area-q summary:hover { color: var(--gold-text); }
+
+    /* ── RESOURCES: how the work gets done (shared facilities, no stats) ── */
+    .resources-band { padding: 4.5rem 0; background: var(--bg); border-bottom: 1px solid var(--border); scroll-margin-top: 70px; }
+    .resources-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-top: 2rem; }
+    .resource { min-width: 0; padding: 1.4rem 1.3rem; background: var(--bg-card-subtle); border: 1px solid var(--border); border-top: 3px solid var(--suny-gold); display: flex; flex-direction: column; }
+    .resource h3 { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 500; line-height: 1.3; color: var(--text-dark); margin-bottom: 0.5rem; }
+    .resource p { font-size: 0.92rem; line-height: 1.65; color: var(--text-mid); }
+    .resource a { margin-top: auto; padding-top: 0.9rem; font-size: 0.86rem; font-weight: 600; color: var(--gold-text); }
+    .resource a:hover { color: var(--blue); }
+    @media (max-width: 1024px) { .resources-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .resources-grid { grid-template-columns: 1fr; } .resources-band { padding: 3.5rem 0; } }
+
+    .vision-line { padding: 3.5rem 0; background: var(--bg-white); border-bottom: 1px solid var(--border); }
+    .vision-line p { font-family: var(--font-serif); font-size: clamp(1.25rem, 2.1vw, 1.6rem); line-height: 1.5; color: var(--text-dark); max-width: 46em; text-wrap: balance; }
+    .vision-line p em { color: var(--gold-text); }
+    .vision-line .vision-sub { margin-top: 1rem; font-family: var(--font-mono); font-size: 0.97rem; line-height: 1.75; color: var(--text-mute); }
+    .vision-sub a { font-weight: 600; color: var(--gold-text); }
+
+    /* ── NEWS ── */
+    .news-band { padding: 5rem 0; background: var(--bg); scroll-margin-top: 64px; }
+    .news-list { max-width: 940px; }
+    .news-tile {
+      width: 176px; aspect-ratio: 4 / 3;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--suny-navy); color: var(--suny-gold);
+      font-family: var(--font-serif); font-size: 1.15rem; font-style: italic;
       border-bottom: 3px solid var(--suny-gold);
     }
-
-    .work-art.render {
-      padding: 0;
-      background: #B1B1B1;
+    .news-link { font-weight: 600; color: var(--gold-text); white-space: nowrap; }
+    .news-more summary {
+      cursor: pointer; padding: 1.1rem 0; font-size: 0.9rem; font-weight: 600; color: var(--gold-text);
+      border-bottom: 1px solid var(--border);
     }
+    .news-more summary:hover { color: var(--blue); }
+    .news-more[open] summary { margin-bottom: 0; }
 
-    .work-body {
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .work-venue {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--gold-text);
-      margin-bottom: 0.6rem;
-    }
-
-    .work-title {
-      font-family: var(--font-serif);
-      font-size: 1.35rem;
-      font-weight: 500;
-      line-height: 1.25;
-      color: var(--text-dark);
-      margin-bottom: 0.75rem;
-    }
-
-    .work-text {
-      font-size: 0.9rem;
-      line-height: 1.7;
-      color: var(--text-mute);
-      margin-bottom: 1.25rem;
-    }
-
-    .work-card .text-link {
-      margin-top: auto;
-    }
-
-    /* ── NEWS + SUPPORT ── */
-    .latest-band {
-      padding: 5rem 0;
-      background: var(--bg-white);
-    }
-
-    .latest-grid {
-      display: grid;
-      grid-template-columns: 1.7fr 1fr;
-      gap: 4rem;
-      align-items: start;
-    }
-
+    /* ── NEWS ROWS ── */
     .news-row {
       display: grid;
-      grid-template-columns: 132px 1fr;
-      gap: 1.5rem;
+      grid-template-columns: 176px 1fr;
+      gap: 1.75rem;
       align-items: center;
       padding: 1.25rem 0;
       border-bottom: 1px solid var(--border);
       color: inherit;
     }
 
-    .news-row:first-of-type {
+    .news-list > .news-row:first-child {
       border-top: 1px solid var(--border);
     }
 
@@ -446,19 +693,18 @@
     }
 
     .news-row img {
-      width: 132px;
+      width: 176px;
+      height: auto;
       aspect-ratio: 4 / 3;
       object-fit: cover;
       display: block;
     }
 
     .news-meta {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+      font-size: 0.82rem;
+      font-weight: 600;
       color: var(--text-mute);
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.2rem;
     }
 
     .news-title {
@@ -471,64 +717,8 @@
     }
 
     .news-text {
-      font-size: 0.87rem;
+      font-size: 0.88rem;
       line-height: 1.6;
-      color: var(--text-mute);
-    }
-
-    .latest-foot {
-      margin-top: 1.5rem;
-    }
-
-    .side-card {
-      border: 1px solid var(--border);
-      background: var(--bg-card-subtle);
-      padding: 1.75rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .side-card h3 {
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--text-dark);
-      margin-bottom: 1.25rem;
-    }
-
-    .support-item {
-      padding: 0.9rem 0;
-      border-top: 1px solid var(--border);
-    }
-
-    .support-item strong {
-      display: block;
-      font-size: 0.95rem;
-      color: var(--text-dark);
-    }
-
-    .support-item span {
-      font-size: 0.85rem;
-      color: var(--text-mute);
-    }
-
-    .coe-logo {
-      display: inline-block;
-      background: #fff;
-      padding: 0.7rem 0.9rem;
-      margin-bottom: 1rem;
-      border: 1px solid var(--border);
-    }
-
-    .coe-logo img {
-      height: 48px;
-      width: auto;
-      display: block;
-    }
-
-    .side-card p {
-      font-size: 0.87rem;
-      line-height: 1.7;
       color: var(--text-mute);
     }
 
@@ -542,14 +732,18 @@
 
     .team-grid {
       display: grid;
-      grid-template-columns: 1fr 1.15fr;
+      grid-template-columns: 0.9fr 1.1fr;
       gap: 4rem;
-      align-items: center;
+      align-items: start;
+    }
+
+    .team-grid > * {
+      min-width: 0;
     }
 
     .team-band h2 {
       font-family: var(--font-serif);
-      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-size: clamp(1.9rem, 3.2vw, 2.6rem);
       font-weight: 500;
       line-height: 1.15;
       margin-bottom: 1rem;
@@ -572,114 +766,87 @@
       gap: 1rem;
     }
 
-    .faces {
+    .team-photos {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 1.5rem 0.5rem;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
     }
 
-    .face {
-      text-align: center;
+    .team-photos figure {
+      min-width: 0;
     }
 
-    .face-avatar {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      margin: 0 auto 0.6rem;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--suny-blue);
-      color: #fff;
-      font-family: var(--font-serif);
-      font-size: 1.35rem;
-      box-shadow: 0 0 0 2px var(--suny-gold);
-    }
-
-    .face-avatar img {
+    .team-photos img {
+      display: block;
       width: 100%;
-      height: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
       object-fit: cover;
-      object-position: center top;
+      object-position: left center;
+      border-bottom: 3px solid var(--suny-gold);
     }
 
-    .face-name {
-      font-size: 0.82rem;
-      font-weight: 600;
-      line-height: 1.3;
+    .team-photos figcaption {
+      padding-top: 0.6rem;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.7);
     }
 
-    .grad-tag {
-      display: inline-block;
-      margin-top: 0.3rem;
-      font-size: 0.6rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--suny-navy);
-      background: var(--suny-gold);
-      padding: 0.1rem 0.4rem;
-    }
-
-    .face-role {
-      font-size: 0.72rem;
-      color: rgba(255, 255, 255, 0.65);
+    .team-photos figcaption b {
+      display: block;
+      font-size: 0.88rem;
+      color: #fff;
     }
 
     @media (max-width: 1024px) {
-      .work-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .approach {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .step:nth-child(3) {
-        padding-left: 0;
-        border-left: none;
-      }
-
-      .step:nth-child(n+3) {
-        border-top: 1px solid var(--border);
-      }
-
-      .latest-grid,
-      .team-grid {
+      .hero-grid,
+      .approach-head,
+      .team-grid,
+      .area-grid,
+      .area-foot {
         grid-template-columns: 1fr;
         gap: 3rem;
+      }
+
+      .hero-figure {
+        max-width: 560px;
+      }
+
+      .system-diagram {
+        max-width: 560px;
+      }
+
+      .area-figure {
+        max-width: 600px;
+      }
+
+      .area-foot {
+        margin-top: 2.5rem;
+      }
+
+      .area-foot .area-list {
+        margin-top: 0;
+      }
+
+      .venues-inner {
+        flex-direction: column;
+        gap: 0.5rem;
       }
     }
 
     @media (max-width: 768px) {
       .wrap {
-        padding: 0 1rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
       }
 
       .hero .wrap {
-        padding-top: 3.5rem;
-        padding-bottom: 3rem;
+        padding-top: 3rem;
+        padding-bottom: 2.5rem;
       }
 
-      .approach,
-      .work-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .step,
-      .step + .step {
-        padding: 1.75rem 0;
-        border-left: none;
-      }
-
-      .step + .step {
-        border-top: 1px solid var(--border);
-      }
-
-      .work-head {
-        flex-direction: column;
+      .area-head {
         align-items: flex-start;
       }
 
@@ -688,7 +855,8 @@
         gap: 1rem;
       }
 
-      .news-row img {
+      .news-row img,
+      .news-tile {
         width: 96px;
       }
 
@@ -696,21 +864,29 @@
         display: none;
       }
 
-      .faces {
-        grid-template-columns: repeat(3, 1fr);
+      .team-photos {
+        grid-template-columns: 1fr;
       }
 
       .approach-band,
-      .work-band,
-      .latest-band,
+      .area,
+      .news-band,
       .team-band {
         padding: 3.5rem 0;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      #hero-canvas {
+      .hero-waves {
         display: none;
+      }
+
+      .dg-link,
+      .anim-1,
+      .anim-2,
+      .anim-3,
+      .anim-4 {
+        animation: none;
       }
     }
   </style>
@@ -718,381 +894,558 @@
 
 <body>
 
-  <!-- SUNY POLY AFFILIATION BAR -->
-  <div class="suny-bar">
-    <a href="https://sunypoly.edu" target="_blank" rel="noopener">
-      <img src="images/sunypoly-wordmark-white.png" alt="SUNY Polytechnic Institute" />
-    </a>
-    <span>College of Engineering · Utica, NY</span>
-  </div>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="index.html" aria-label="NanoWireless Lab home">
+        <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="32.5" height="32.5" rx="2" fill="#1E376C" stroke="#EBAB21" stroke-width="1.5" />
+          <rect x="8" y="20" width="6" height="6" fill="#EBAB21" />
+          <path d="M11 15a8 8 0 0 1 8 8M11 10a13 13 0 0 1 13 13M11 5a18 18 0 0 1 18 18" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+        <span class="brand-name">Nano<em>Wireless</em> Lab</span>
+      </a>
+      <a class="brand-suny" href="https://sunypoly.edu" target="_blank" rel="noopener">
+        <img src="images/sunypoly-wordmark-white.png" alt="SUNY Polytechnic Institute" height="20" />
+      </a>
+      <nav class="nav" aria-label="Main">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+          <li><a href="pages/publications.html">Publications</a></li>
+          <li><a href="pages/team.html">Team</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" aria-label="Toggle dark mode">
+        <svg class="moon-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        <svg class="sun-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
+      </button>
+      <button class="nav-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+      </button>
+    </div>
+  </header>
 
-  <nav class="nav">
-    <a class="nav-logo" href="index.html">Nano<span>Wireless</span> Lab</a>
-    <button class="nav-menu-btn" aria-label="Menu">☰</button>
-    <ul class="nav-links">
-      <li><a href="index.html" class="active">Home</a></li>
-      <li><a href="pages/research.html">Research</a></li>
-      <li><a href="pages/publications.html">Publications</a></li>
-      <li><a href="pages/team.html">Team</a></li>
-      <li><a href="pages/news.html">News</a></li>
-      <li><a href="pages/contact.html">Contact</a></li>
-    </ul>
-    <button class="theme-toggle" aria-label="Toggle theme">
-      <svg class="moon-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
-        viewBox="0 0 24 24">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-      </svg>
-      <svg class="sun-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
-        viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="5"></circle>
-        <line x1="12" y1="1" x2="12" y2="3"></line>
-        <line x1="12" y1="21" x2="12" y2="23"></line>
-        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-        <line x1="1" y1="12" x2="3" y2="12"></line>
-        <line x1="21" y1="12" x2="23" y2="12"></line>
-        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-      </svg>
-    </button>
-  </nav>
+  <main>
 
-  <!-- 1. HERO: VISION -->
+  <!-- 1. HERO: thesis, PI, featured figure -->
   <section class="hero on-dark">
-    <canvas id="hero-canvas"></canvas>
     <div class="wrap">
-      <div class="hero-eyebrow">NanoWireless Lab · SUNY Polytechnic Institute</div>
-      <h1>Building the wireless links that let tiny devices <em>talk, power up, and heal</em> inside the body.</h1>
-      <p class="hero-desc">We design nano-antennas, implantable photonic chips, wireless power systems, and on-device AI, so that future medical devices can sense, report, and act from inside the body.</p>
-      <div class="hero-actions">
-        <a class="btn gold" href="pages/research.html">Our research <span>→</span></a>
-        <a class="btn ghost" href="pages/contact.html">Join the lab <span>→</span></a>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-eyebrow anim-1">College of Engineering · SUNY Polytechnic Institute</div>
+          <h1 class="anim-2">Building nanoscale devices for <em>biology and next-generation wireless.</em></h1>
+          <p class="hero-desc anim-3">We combine nanotechnology, photonics, wireless communication, and on-device AI to solve problems that larger devices cannot reach: inside the body, and across the networks around us.</p>
+          <div class="hero-actions anim-4">
+            <a class="btn gold" href="#research">Our research <span aria-hidden="true">→</span></a>
+            <a class="btn ghost" href="pages/team.html#join">Join the lab <span aria-hidden="true">→</span></a>
+          </div>
+          <a class="hero-pi anim-4" href="pages/team.html">
+            <img src="images/amit-sangwan.jpg" alt="" width="52" height="52" />
+            <span class="hero-pi-text">
+              <strong>Directed by Dr. Amit Sangwan</strong>
+              Assistant Professor, College of Engineering · PhD, Northeastern University
+            </span>
+          </a>
+        </div>
+
+        <div class="hero-figure anim-3">
+          <div class="hero-waves" aria-hidden="true"><span></span><span></span><span></span></div>
+          <svg class="system-diagram" viewBox="-14 0 548 320" role="img"
+            aria-labelledby="dg-title dg-desc">
+            <title id="dg-title">One nanoscale device, four capabilities</title>
+            <desc id="dg-desc">A nanoscale device at the centre, in the body or in a network, connected to four capabilities: communicate with nano-antennas, power through wireless energy, interface with cells and neurons, and think with on-device AI.</desc>
+            <circle class="dg-ring" cx="260" cy="160" r="122" />
+            <text class="dg-ring-label" x="260" y="30" text-anchor="middle">IN THE BODY · IN THE NETWORK</text>
+
+            <path class="dg-link" d="M150 62 L260 160" />
+            <path class="dg-link" d="M370 62 L260 160" />
+            <path class="dg-link" d="M150 258 L260 160" />
+            <path class="dg-link" d="M370 258 L260 160" />
+
+            <rect class="dg-hub" x="178" y="128" width="164" height="64" rx="32" />
+            <text class="dg-hub-title" x="260" y="158" text-anchor="middle">Device</text>
+            <text class="dg-hub-sub" x="260" y="175" text-anchor="middle">nanoscale, co-designed</text>
+
+            <a class="dg-node" href="#nano-bio">
+              <circle cx="150" cy="62" r="28" />
+              <rect class="ico-fill" x="141" y="67" width="5" height="5" />
+              <path class="ico" d="M143.5 59a10 10 0 0 1 10 10M143.5 52a17 17 0 0 1 17 17" />
+              <text class="dg-verb" x="110" y="60" text-anchor="end">Communicate</text>
+              <text class="dg-sub" x="110" y="77" text-anchor="end">nano-antennas</text>
+            </a>
+
+            <a class="dg-node" href="#wireless-power">
+              <circle cx="370" cy="62" r="28" />
+              <path class="ico-fill" d="M373 46 L360 65 L369 65 L366 78 L380 58 L371 58 Z" />
+              <text class="dg-verb" x="410" y="60">Power</text>
+              <text class="dg-sub" x="410" y="77">wireless energy</text>
+            </a>
+
+            <a class="dg-node" href="#neural-interfaces">
+              <circle cx="150" cy="258" r="28" />
+              <circle class="ico" cx="150" cy="258" r="7" />
+              <circle class="ico-fill" cx="150" cy="258" r="2.4" />
+              <path class="ico" d="M150 251v-8M157 255l8-4M144 262l-8 6M155 264l6 8M143 253l-6-5" />
+              <text class="dg-verb" x="110" y="256" text-anchor="end">Interface</text>
+              <text class="dg-sub" x="110" y="273" text-anchor="end">cells and neurons</text>
+            </a>
+
+            <a class="dg-node" href="#edge-intelligence">
+              <circle cx="370" cy="258" r="28" />
+              <rect class="ico" x="360" y="248" width="20" height="20" rx="2" />
+              <rect class="ico-fill" x="366" y="254" width="8" height="8" />
+              <path class="ico" d="M365 244v4M370 244v4M375 244v4M365 268v4M370 268v4M375 268v4M356 253h4M356 258h4M356 263h4M380 253h4M380 258h4M380 263h4" />
+              <text class="dg-verb" x="410" y="256">Think</text>
+              <text class="dg-sub" x="410" y="273">on-device AI</text>
+            </a>
+        </svg>
+          <p class="hero-fig-note">One device, four problems. Select a part to read about it.</p>
+        </div>
       </div>
+
       <div class="hero-apps">
         <strong>Toward</strong>
         <span>Healthcare</span>
         <span>Future therapeutics</span>
         <span>Advanced implant design</span>
+        <span>Next-generation wireless</span>
       </div>
     </div>
   </section>
 
-  <!-- 2. APPROACH: ONE SYSTEM, THREE PROBLEMS -->
-  <section class="approach-band">
-    <div class="wrap">
-      <div class="home-label">Our Approach</div>
-      <h2 class="section-title">To work inside the body, a device must communicate, stay powered, interface with living cells, and think for itself. We design all four as one system.</h2>
-      <p class="section-lead">These problems are usually studied by separate research communities. Solving them together is what will make cell-sized implants practical.</p>
-      <div class="approach">
-        <a class="step" href="pages/research.html#nano-bio">
-          <span class="step-num">01</span>
-          <span class="step-verb">Communicate</span>
-          <span class="step-desc">Plasmonic nano-antennas and photonic links that carry data to and from single
-            cells.</span>
-          <span class="step-enables"><b>Enables</b>Cell-level sensing and diagnostics</span>
-        </a>
-        <a class="step" href="pages/research.html#wireless-power">
-          <span class="step-num">02</span>
-          <span class="step-verb">Power</span>
-          <span class="step-desc">Battery-free wireless energy delivered safely through tissue, co-designed with the
-            data link.</span>
-          <span class="step-enables"><b>Enables</b>Smaller, longer-lasting implants</span>
-        </a>
-        <a class="step" href="pages/research.html#neural-interfaces">
-          <span class="step-num">03</span>
-          <span class="step-verb">Interface</span>
-          <span class="step-desc">Optical and neural interfaces that read from and write to biological systems.</span>
-                    <span class="step-enables"><b>Enables</b>Light-based therapies and neural control</span>
-        </a>
-        <a class="step" href="pages/research.html#edge-intelligence">
-          <span class="step-num">04</span>
-          <span class="step-verb">Think</span>
-          <span class="step-desc">Small AI models that run on the device itself, so sensors and radios can make
-            decisions without the cloud.</span>
-          <span class="step-enables"><b>Enables</b>Reliable devices that work offline</span>
-        </a>
-      </div>
+  <!-- 2. PUBLISHED IN (venues only, no counts) -->
+  <section class="venues" aria-label="Venues where our work appears">
+    <div class="wrap venues-inner">
+      <span class="venues-label">Published in</span>
+      <ul class="venues-list">
+        <li>Proceedings of the IEEE</li>
+        <li>IEEE JSAC</li>
+        <li>IEEE TMBMC</li>
+        <li>ACM NanoCom</li>
+        <li>Optica Biophotonics Congress</li>
+        <li>IEEE Internet of Things Magazine</li>
+        <li>IEEE Nanotechnology Magazine</li>
+      </ul>
     </div>
   </section>
 
-  <!-- 3. SELECTED WORK -->
-  <section class="work-band">
+  <!-- 3. RESEARCH: overview diagram, then the four areas in full -->
+  <section class="approach-band" id="research">
     <div class="wrap">
-      <div class="work-head">
+      <div class="approach-head">
         <div>
-          <div class="home-label">Selected Work</div>
-          <h2 class="section-title">What we have built so far</h2>
+          <div class="home-label">Our Research</div>
+          <h2 class="section-title">Four problems, one system.</h2>
         </div>
-        <a class="text-link" href="pages/publications.html">All publications →</a>
+        <div>
+          <p class="section-lead">Any small wireless device, in the body or in a network, has to communicate, stay powered, interface with what is around it, and think for itself.</p>
+          <p class="section-lead">These problems are usually studied by separate research communities. We design all four together, because solving them as one system is what makes cell-sized implants and next-generation wireless devices practical.</p>
+        </div>
+
       </div>
-      <div class="work-grid">
 
-        <a class="work-card" href="https://doi.org/10.1109/JSAC.2022.3214288" target="_blank" rel="noopener">
-          <img class="work-art" src="images/research-jsac-plasmonic-blood.jpg" alt="Figure from our IEEE JSAC paper: plasmonic nano-sensing nodes communicating inside a blood vessel" loading="lazy" />
-          <div class="work-body">
-            <div class="work-venue">IEEE JSAC · 2022</div>
-            <div class="work-title">Plasmonic nano-antennas</div>
-            <p class="work-text">Antennas that use light instead of radio waves, small enough to work at the scale of a single cell. The same device detects disease markers and reports what it finds.</p>
-            <span class="text-link">Read paper →</span>
+      <!-- WHERE IT APPLIES: the second axis. Only list what publications back up. -->
+      <div class="apps">
+        <h3 class="apps-label">Where it applies</h3>
+        <div class="apps-grid">
+          <div class="app">
+            <h4>In the body</h4>
+            <p>Sensors and implants at the scale of cells: nano-antennas that sense and report, wireless power through tissue, and light-based interfaces to neurons.</p>
+            <div class="app-links"><a href="#nano-bio">Communicate</a><a href="#wireless-power">Power</a><a href="#neural-interfaces">Interface</a></div>
           </div>
-        </a>
-
-        <a class="work-card" href="https://doi.org/10.1109/TMBMC.2025.3647234" target="_blank" rel="noopener">
-          <img class="work-art" src="images/research-tmbmc-beamforming-pic.jpg" alt="Figure from our IEEE TMBMC paper: an implantable photonic integrated circuit steering an optical beam to a neuron" loading="lazy" />
-          <div class="work-body">
-            <div class="work-venue">IEEE TMBMC · 2026</div>
-            <div class="work-title">Implantable beamforming photonic chips</div>
-            <p class="work-text">An implantable chip that steers a beam of light through tissue to reach individual neurons. We also presented this work at the Optica Biophotonics Congress 2026.</p>
-            <span class="text-link">Read paper →</span>
+          <div class="app">
+            <h4>On a chip</h4>
+            <p>Implantable photonic integrated circuits that steer a beam of light onto individual cells.</p>
+            <div class="app-links"><a href="#neural-interfaces">Interface</a><a href="pages/publications.html#j9">Paper [J9]</a></div>
           </div>
-        </a>
-
-        <a class="work-card" href="https://doi.org/10.1145/3818305.3830246" target="_blank" rel="noopener">
-          <img class="work-art render" src="images/research-nanocom-single-cell.jpg" alt="Figure from our ACM NanoCom paper: a nano-optical antenna sensing a single red blood cell" loading="lazy" />
-          <div class="work-body">
-            <div class="work-venue">ACM NanoCom · 2026 · Student-led</div>
-            <div class="work-title">Single-cell wireless nano-optical antennas</div>
-            <p class="work-text">Nano-antennas that can sense and send data from one cell at a time. Undergraduate researchers Hunter Hanrahan and David Serino led the work.</p>
-            <span class="text-link">Read paper →</span>
+          <div class="app">
+            <h4>In the network</h4>
+            <p>Small language models and physics-based machine learning that run on the device, for sensor networks and radio spectrum sensing.</p>
+            <div class="app-links"><a href="#edge-intelligence">Think</a><a href="pages/publications.html#j8">Paper [J8]</a></div>
           </div>
-        </a>
+        </div>
+      </div>
 
+    </div>
+  </section>
+
+  <section class="area" id="nano-bio" aria-labelledby="nano-bio-title">
+   <div class="wrap">
+    <div class="area-head">
+      <span class="area-badge"><svg class="area-icon" viewBox="134 44 30 30" aria-hidden="true"><rect class="ico-fill" x="141" y="67" width="5" height="5" /><path class="ico" d="M143.5 59a10 10 0 0 1 10 10M143.5 52a17 17 0 0 1 17 17" /></svg></span>
+      <div>
+        <div class="area-eyebrow">Communicate · Plasmonics and nano-antennas</div>
+        <h2 class="area-title" id="nano-bio-title">Communication at the Nano-Bio Interface</h2>
+      </div>
+    </div>
+    <div class="area-grid">
+      <div class="area-text">
+        <div class="area-body">
+          <p>The first problem is <strong>communication</strong>. Antennas and optical parts that work well in today's electronics stop working efficiently when they are shrunk to the size of a cell and placed in tissue.</p>
+          <p>We study how light, and surface plasmons (light waves bound to metal surfaces), can carry information at these sizes. Our focus is on plasmonic waveguides, nano-antenna arrays that steer their beams, and very short optical links. The aim is to connect conventional electronics to processes happening at the molecular scale.</p>
+        </div>
+        <div class="area-enables"><b>Enables</b>Cell-level sensing and diagnostics</div>
+        <details class="area-list area-q">
+          <summary>Research questions</summary>
+          <ol class="question-list">
+            <li>How can we guide surface plasmons efficiently over nanoscale distances?</li>
+            <li>Which ways of encoding data work best on plasmonic links, given how much signal they lose?</li>
+            <li>How do we design nano-antennas and their electronics together so they can be built as one device?</li>
+          </ol>
+        </details>
+      </div>
+      <figure class="area-figure">
+        <div class="area-plate"><img src="images/research-jsac-nanosensor.jpg" alt="Rendering of a nano-biosensing node with a plasmonic nano-antenna, bio-functionalized layer, and on-board processing" loading="lazy" /></div>
+        <figcaption>A nano-biosensing node whose plasmonic antenna both detects disease biomarkers and communicates the result. <a href="https://doi.org/10.1109/JSAC.2022.3214288" target="_blank" rel="noopener">Sangwan &amp; Jornet, <em>IEEE JSAC</em>, 2022</a></figcaption>
+      </figure>
+    </div>
+    <div class="area-foot">
+        <div class="area-list">
+          <h3>Key papers</h3>
+          <ul class="paper-list">
+            <li><a href="pages/publications.html#j4"><span class="kp-num">[J4]</span> Joint communication and bio-sensing with plasmonic nano-systems</a> <span class="kp-venue">IEEE JSAC, 2022</span></li>
+            <li><a href="pages/publications.html#c8"><span class="kp-num">[C8]</span> Wireless nano-optical antennas for single-cell sensing and communication</a> <span class="kp-venue">ACM NanoCom, 2026</span></li>
+            <li><a href="pages/publications.html#j2"><span class="kp-num">[J2]</span> Beamforming optical antenna arrays for nano-bio sensing and actuation</a> <span class="kp-venue">Nano Communication Networks, 2021</span></li>
+            <li><a href="pages/publications.html#j5"><span class="kp-num">[J5]</span> Nanonetworking in the terahertz band and beyond</a> <span class="kp-venue">IEEE Nanotechnology Magazine, 2023</span></li>
+          </ul>
+        </div>
+        <div class="area-list">
+          <h3>Student projects</h3>
+          <ul class="student-list">
+            <li><strong><a class="person-link" href="pages/team.html#hunter-hanrahan">Hunter Hanrahan</a> and <a class="person-link" href="pages/team.html#david-serino">David Serino</a></strong> Designed and analysed nano-optical antennas that sense and communicate at single-cell resolution. Presented at ACM NanoCom 2026.</li>
+          </ul>
+        </div>
+    </div>
+   </div>
+  </section>
+
+  <section class="area" id="wireless-power" aria-labelledby="wireless-power-title">
+   <div class="wrap">
+    <div class="area-head">
+      <span class="area-badge"><svg class="area-icon" viewBox="354 46 32 32" aria-hidden="true"><path class="ico-fill" d="M373 46 L360 65 L369 65 L366 78 L380 58 L371 58 Z" /></svg></span>
+      <div>
+        <div class="area-eyebrow">Power · Wireless energy transfer</div>
+        <h2 class="area-title" id="wireless-power-title">Powering the Implantable Future</h2>
+      </div>
+    </div>
+    <div class="area-grid">
+      <div class="area-text">
+        <div class="area-body">
+          <p>The second problem is <strong>power</strong>. Very small implants cannot carry a battery large enough to keep them running for long.</p>
+          <p>We design wireless power systems around how energy actually travels through the body. We use inductive, resonant, and ultrasonic links, and we design the receiver, antenna, and power circuits together so the whole system is safe and efficient.</p>
+        </div>
+        <div class="area-enables"><b>Enables</b>Smaller, longer-lasting implants</div>
+        <details class="area-list area-q">
+          <summary>Research questions</summary>
+          <ol class="question-list">
+            <li>Which frequencies and coil or transducer designs deliver the most power through tissue?</li>
+            <li>Can one wireless link carry both power and data?</li>
+            <li>How much power can we deliver continuously to a deep implant while keeping tissue heating within safety limits?</li>
+          </ol>
+        </details>
+      </div>
+      <figure class="area-figure">
+        <div class="area-plate"><img src="images/research-utet-wireless-power.jpg" alt="Diagram of an ultrasonic transcutaneous energy and data transfer system powering a left-ventricular assist device" loading="lazy" /></div>
+        <figcaption>Ultrasonic energy and data transfer through the skin to power a heart pump (LVAD) without wires crossing the body. <a href="https://doi.org/10.1007/s13239-024-00748-9" target="_blank" rel="noopener">Monreal, …, Sangwan et al., <em>Cardiovascular Engineering and Technology</em>, 2024</a></figcaption>
+      </figure>
+    </div>
+    <div class="area-foot">
+        <div class="area-list">
+          <h3>Key papers</h3>
+          <ul class="paper-list">
+            <li><a href="pages/publications.html#j7"><span class="kp-num">[J7]</span> Ultrasound transcutaneous energy transmission (UTET) for wireless power and communication of an LVAD</a> <span class="kp-venue">Cardiovascular Engineering and Technology, 2024</span></li>
+            <li><a href="pages/publications.html#c2"><span class="kp-num">[C2]</span> Increasing the communication distance between nano-biosensing implants and wearable devices</a> <span class="kp-venue">IEEE SPAWC, 2018</span></li>
+          </ul>
+        </div>
+        <div class="area-list">
+          <h3>Student projects</h3>
+          <ul class="student-list">
+            <li><strong><a class="person-link" href="pages/team.html#dante-riccoboni">Dante Riccoboni</a></strong> Studied ultrasonic power transfer for implanted medical devices. Summer research poster, 2025.</li>
+          </ul>
+        </div>
+    </div>
+   </div>
+  </section>
+
+  <section class="area" id="neural-interfaces" aria-labelledby="neural-interfaces-title">
+   <div class="wrap">
+    <div class="area-head">
+      <span class="area-badge"><svg class="area-icon" viewBox="134 242 32 32" aria-hidden="true"><circle class="ico" cx="150" cy="258" r="7" /><circle class="ico-fill" cx="150" cy="258" r="2.4" /><path class="ico" d="M150 251v-8M157 255l8-4M144 262l-8 6M155 264l6 8M143 253l-6-5" /></svg></span>
+      <div>
+        <div class="area-eyebrow">Interface · Optical and neural interfaces</div>
+        <h2 class="area-title" id="neural-interfaces-title">Reading &amp; Writing to Biological Systems</h2>
+      </div>
+    </div>
+    <div class="area-grid">
+      <div class="area-text">
+        <div class="area-body">
+          <p>The third problem is the <strong>interface</strong>. A useful device has to read signals from cells and also influence them, without damaging the tissue around it.</p>
+          <p>We build optical interfaces to do this. Our optogenomic work uses light to switch genes on and off in cells, and our implantable photonic chips aim light at individual neurons for optogenetics. The long-term aim is better tools for neuroscience and, eventually, new clinical therapies.</p>
+        </div>
+        <div class="area-enables"><b>Enables</b>Light-based therapies and neural control</div>
+        <details class="area-list area-q">
+          <summary>Research questions</summary>
+          <ol class="question-list">
+            <li>How precisely can an implanted chip aim light at a single neuron?</li>
+            <li>How can we control cells with light using little enough power and heat for long-term use?</li>
+            <li>Can the same device both record from cells and stimulate them?</li>
+          </ol>
+        </details>
+      </div>
+      <figure class="area-figure">
+        <div class="area-plate"><img src="images/research-tmbmc-neural-interface.jpg" alt="Illustration of an implantable photonic integrated circuit steering an optical beam onto a single neuron" loading="lazy" /></div>
+        <figcaption>An implantable photonic chip that dynamically steers light onto individual neurons for optogenetic control. <a href="https://doi.org/10.1109/TMBMC.2025.3647234" target="_blank" rel="noopener">Sangwan et al., <em>IEEE TMBMC</em>, 2026</a></figcaption>
+      </figure>
+    </div>
+    <div class="area-foot">
+        <div class="area-list">
+          <h3>Key papers</h3>
+          <ul class="paper-list">
+            <li><a href="pages/publications.html#j9"><span class="kp-num">[J9]</span> Implantable integrated nanophotonic beamforming systems for biological applications</a> <span class="kp-venue">IEEE TMBMC, 2026</span></li>
+            <li><a href="pages/publications.html#c5"><span class="kp-num">[C5]</span> Implantable acousto-optic photonic integrated circuits for opto-bio applications</a> <span class="kp-venue">Optica Biophotonics Congress, 2026</span></li>
+            <li><a href="pages/publications.html#j1"><span class="kp-num">[J1]</span> Optogenomic interfaces: bridging biological networks with the electronic digital world</a> <span class="kp-venue">Proceedings of the IEEE, 2019</span></li>
+            <li><a href="pages/publications.html#j6"><span class="kp-num">[J6]</span> Systems genome: coordinated gene activity networks in developing neurons</a> <span class="kp-venue">International Journal of Molecular Sciences, 2024</span></li>
+          </ul>
+        </div>
+    </div>
+   </div>
+  </section>
+
+  <section class="area" id="edge-intelligence" aria-labelledby="edge-intelligence-title">
+   <div class="wrap">
+    <div class="area-head">
+      <span class="area-badge"><svg class="area-icon" viewBox="354 242 32 32" aria-hidden="true"><rect class="ico" x="360" y="248" width="20" height="20" rx="2" /><rect class="ico-fill" x="366" y="254" width="8" height="8" /><path class="ico" d="M365 244v4M370 244v4M375 244v4M365 268v4M370 268v4M375 268v4M356 253h4M356 258h4M356 263h4M380 253h4M380 258h4M380 263h4" /></svg></span>
+      <div>
+        <div class="area-eyebrow">Think · Edge AI and wireless intelligence</div>
+        <h2 class="area-title" id="edge-intelligence-title">Intelligence at the Edge</h2>
+      </div>
+    </div>
+    <div class="area-grid">
+      <div class="area-text">
+        <div class="area-body">
+          <p>The fourth problem is <strong>intelligence</strong>. Small devices, whether in the body, on a farm, or in a factory, collect far more data than they can send, and they often have no reliable connection to the cloud.</p>
+          <p>We put the intelligence on the device itself. We run small language models and physics-based machine learning on low-power hardware, so a sensor network can spot faults, sense the radio spectrum, and explain what it sees in plain language, all offline.</p>
+        </div>
+        <div class="area-enables"><b>Enables</b>Reliable devices that work offline</div>
+        <details class="area-list area-q">
+          <summary>Research questions</summary>
+          <ol class="question-list">
+            <li>How small can a language model be and still reason reliably about sensor data?</li>
+            <li>Can physics-based simulations replace scarce real-world data for training fault detectors?</li>
+            <li>How can AI on a small radio sense and share the spectrum without a central server?</li>
+          </ol>
+        </details>
+      </div>
+      <figure class="area-figure">
+        <div class="area-plate"><img src="images/research-iot-edge-slm.jpg" alt="Diagram of IoT sensors connected to an edge device running a small language model that answers questions about sensor data" loading="lazy" /></div>
+        <figcaption>A small language model running on an edge device finds a faulty humidity sensor, summarizes the data, and resets the sensors on request, with no cloud connection. <a href="https://doi.org/10.1109/MIOT.2025.3608631" target="_blank" rel="noopener">Sangwan et al., <em>IEEE Internet of Things Magazine</em>, 2025</a></figcaption>
+      </figure>
+    </div>
+    <div class="area-foot">
+        <div class="area-list">
+          <h3>Key papers</h3>
+          <ul class="paper-list">
+            <li><a href="pages/publications.html#j8"><span class="kp-num">[J8]</span> From cloud to edge: enabling offline IoT with small-scale language models</a> <span class="kp-venue">IEEE Internet of Things Magazine, 2025</span></li>
+            <li><a href="pages/publications.html#c6"><span class="kp-num">[C6]</span> Edge intelligence using physics-based ML models with LLM reasoning for spectrum sensing</a> <span class="kp-venue">IEEE SmartNets, 2026</span></li>
+            <li><a href="pages/publications.html#c7"><span class="kp-num">[C7]</span> Physics-based synthetic data and on-device SLM reasoning for IoT sensor fault detection</a> <span class="kp-venue">IEEE SmartNets, 2026</span></li>
+          </ul>
+        </div>
+        <div class="area-list">
+          <h3>Student projects</h3>
+          <ul class="student-list">
+            <li><strong><a class="person-link" href="pages/team.html#andrew-reed">Andrew Reed</a></strong> Physics-based machine learning with language-model reasoning for spectrum sensing. Presented at IEEE SmartNets 2026 in Rome.</li>
+            <li><strong><a class="person-link" href="pages/team.html#shreya-marri">Shreya Marri</a></strong> On-device language-model reasoning for IoT sensor fault detection. Presented at IEEE SmartNets 2026.</li>
+            <li><strong><a class="person-link" href="pages/team.html#david-serino">David Serino</a></strong> Machine-learning classification of signals for next-generation wireless systems. Summer research poster, 2025.</li>
+          </ul>
+        </div>
+    </div>
+   </div>
+  </section>
+
+  <!-- RESOURCES: how the lab works; shared facilities. Keep each item accurate. -->
+  <section class="resources-band" id="resources" aria-labelledby="resources-title">
+    <div class="wrap">
+      <div class="home-label">Resources</div>
+      <h2 class="section-title" id="resources-title">How the work gets done.</h2>
+      <p class="section-lead">We design and model in house, build prototypes with students, and use shared facilities for fabrication.</p>
+      <div class="resources-grid">
+        <div class="resource">
+          <h3>Design and simulation</h3>
+          <p>Numerical modelling of nano-antennas, optical links, and wireless channels, plus physics-based machine learning on low-power hardware.</p>
+        </div>
+        <div class="resource">
+          <h3>Chip design and tapeout</h3>
+          <p>Photonic integrated circuits designed for the AIM Photonics process, and small digital chips taped out through Tiny Tapeout.</p>
+        </div>
+        <div class="resource">
+          <h3>Student-built prototypes</h3>
+          <p>Bench prototypes for wireless power transfer, flexible sensing tags, and edge AI sensor networks, built and tested by our students.</p>
+        </div>
+        <div class="resource">
+          <h3>SUNY Poly research centers</h3>
+          <p>The lab works alongside SUNY Poly's research centers in wireless systems, semiconductors, and AI.</p>
+          <a href="https://sunypoly.edu/research/research-centers" target="_blank" rel="noopener">SUNY Poly research centers →</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 4. LATEST NEWS + SUPPORT -->
-  <section class="latest-band">
-    <div class="wrap latest-grid">
-      <div>
-        <div class="home-label">Latest</div>
+  <section class="vision-line">
+    <div class="wrap">
+      <p>The long-term goal: wireless communication, sensing, and intelligence that work at every scale, <em>on a chip, in a wearable, and inside the body.</em></p>
+      <p class="vision-sub">We work with people in materials science, circuit design, neuroscience, and medicine, and we welcome new academic, clinical, and industry partners. <a href="pages/team.html#join">Work with us →</a></p>
+    </div>
+  </section>
 
-        <a class="news-row" href="https://doi.org/10.1145/3818305.3830246" target="_blank" rel="noopener">
-          <img src="images/Hunter_NanoCom_2026.jpg" alt="Hunter Hanrahan presenting at ACM NanoCom 2026"
-            loading="lazy" />
+  <!-- 4. NEWS: newest four, older items behind a toggle -->
+  <section class="news-band" id="news">
+    <div class="wrap">
+      <div class="home-label">News</div>
+      <h2 class="section-title">Latest from the lab</h2>
+      <div class="news-list">
+        <article class="news-row">
+          <img src="images/Hunter_NanoCom_2026.jpg" alt="Hunter Hanrahan presenting at ACM NanoCom 2026" loading="lazy" />
           <div>
-            <div class="news-meta">Sep 2026 · St. John's, Canada</div>
-            <div class="news-title">Hunter Hanrahan presents at ACM NanoCom 2026</div>
-            <p class="news-text">Our single-cell nano-optical antenna paper, presented in person.</p>
+            <div class="news-meta">Sep 2026 · Conference</div>
+            <h3 class="news-title">Hunter Hanrahan presents at ACM NanoCom 2026</h3>
+            <p class="news-text">Undergraduate researcher <a class="person-link" href="pages/team.html#hunter-hanrahan">Hunter Hanrahan</a> presented "Design and Analysis of Wireless Nano-Optical Antennas for Single-Cell Resolution Sensing and Communication" in person at the 13th ACM NanoCom in St. John's, Canada. The paper is co-authored with undergraduate researcher <a class="person-link" href="pages/team.html#david-serino">David Serino</a>. <a class="news-link" href="https://doi.org/10.1145/3818305.3830246" target="_blank" rel="noopener">Read paper →</a></p>
           </div>
-        </a>
-
-        <a class="news-row" href="https://doi.org/10.1109/SmartNets69662.2026.11604917" target="_blank"
-          rel="noopener">
-          <img src="images/Andrew_SmartNets_2026.jpg" alt="Andrew Reed presenting at IEEE SmartNets 2026"
-            loading="lazy" />
+        </article>
+        <article class="news-row">
+          <img src="images/Group_NanoCom_2026.jpg" alt="Attendees at the ACM NanoCom 2026 welcome session" loading="lazy" />
           <div>
-            <div class="news-meta">Jul 2026 · Rome, Italy</div>
-            <div class="news-title">Andrew Reed presents at IEEE SmartNets 2026</div>
-            <p class="news-text">Edge intelligence with physics-based ML and LLM reasoning for spectrum sensing.</p>
+            <div class="news-meta">Sep 2026 · Conference</div>
+            <h3 class="news-title">ACM NanoCom 2026 welcome session</h3>
+            <p class="news-text">The lab joined researchers from around the world at the 13th ACM International Conference on Nanoscale Computing and Communication in St. John's, Canada.</p>
           </div>
-        </a>
-
-        <a class="news-row" href="https://doi.org/10.1109/SmartNets69662.2026.11604705" target="_blank"
-          rel="noopener">
-          <img src="images/Shreya_SmartNets_2026.jpg" alt="Title slide of Shreya Marri's SmartNets 2026 presentation"
-            loading="lazy" />
+        </article>
+        <article class="news-row">
+          <img src="images/Andrew_SmartNets_2026.jpg" alt="Andrew Reed presenting at IEEE SmartNets 2026" loading="lazy" />
           <div>
-            <div class="news-meta">Jul 2026 · Virtual</div>
-            <div class="news-title">Shreya Marri presents at IEEE SmartNets 2026</div>
-            <p class="news-text">On-device language-model reasoning for IoT sensor fault detection.</p>
+            <div class="news-meta">Jul 2026 · Conference</div>
+            <h3 class="news-title">Andrew Reed presents at IEEE SmartNets 2026</h3>
+            <p class="news-text">Undergraduate researcher <a class="person-link" href="pages/team.html#andrew-reed">Andrew Reed</a> presented "Edge Intelligence Using Physics-Based ML Models with LLM Reasoning for Spectrum Sensing" in person at SmartNets 2026 in Rome, Italy. <a class="news-link" href="https://doi.org/10.1109/SmartNets69662.2026.11604917" target="_blank" rel="noopener">Read paper →</a></p>
           </div>
-        </a>
-
-        <div class="latest-foot"><a class="text-link" href="pages/news.html">All news →</a></div>
+        </article>
+        <article class="news-row">
+          <img src="images/Shreya_SmartNets_2026.jpg" alt="Title slide of Shreya Marri's SmartNets 2026 presentation" loading="lazy" />
+          <div>
+            <div class="news-meta">Jul 2026 · Conference</div>
+            <h3 class="news-title">Shreya Marri presents at IEEE SmartNets 2026</h3>
+            <p class="news-text">MS student <a class="person-link" href="pages/team.html#shreya-marri">Shreya Marri</a> presented "Physics-Based Synthetic Data and On-Device SLM Reasoning for Automated IoT Sensor Fault Detection in Offline Edge Environments" virtually at SmartNets 2026 (Rome, Italy). <a class="news-link" href="https://doi.org/10.1109/SmartNets69662.2026.11604705" target="_blank" rel="noopener">Read paper →</a></p>
+          </div>
+        </article>
+        <details class="news-more">
+          <summary>Earlier news</summary>
+        <article class="news-row">
+          <span class="news-tile">Team</span>
+          <div>
+            <div class="news-meta">Jun 2026 · Team</div>
+            <h3 class="news-title">Dr. Abdelmoula Yazizi joins as a postdoctoral researcher</h3>
+            <p class="news-text"><a class="person-link" href="pages/team.html#abdelmoula-yazizi">Dr. Abdelmoula Yazizi</a> joined the NanoWireless Lab as a postdoctoral researcher in June 2026.</p>
+          </div>
+        </article>
+        <article class="news-row">
+          <span class="news-tile">Talk</span>
+          <div>
+            <div class="news-meta">May 2026 · Talk</div>
+            <h3 class="news-title">Optica Biophotonics Congress 2026</h3>
+            <p class="news-text">Dr. Sangwan presented "Implantable Acousto-optic Photonic Integrated Circuits for Opto-Bio Applications" at the Optica Biophotonics Congress 2026. <a class="news-link" href="https://doi.org/10.1364/TRANSLATIONAL.2026.TS5E.4" target="_blank" rel="noopener">Read paper →</a></p>
+          </div>
+        </article>
+        <article class="news-row">
+          <span class="news-tile">Paper</span>
+          <div>
+            <div class="news-meta">2026 · Paper</div>
+            <h3 class="news-title">Implantable nanophotonic beamforming in IEEE TMBMC</h3>
+            <p class="news-text">Our paper "Implantable Integrated Nanophotonic Beamforming Systems for Biological Applications" was published in IEEE Transactions on Molecular, Biological, and Multi-Scale Communications. <a class="news-link" href="https://doi.org/10.1109/TMBMC.2025.3647234" target="_blank" rel="noopener">Read paper →</a></p>
+          </div>
+        </article>
+        <article class="news-row">
+          <img src="images/David_SURP_2025_2.jpg" alt="David Serino presenting at the SUNY Poly SURP Expo" loading="lazy" />
+          <div>
+            <div class="news-meta">Jul 2025 · Poster</div>
+            <h3 class="news-title">David Serino at the SUNY Poly Summer Research Expo</h3>
+            <p class="news-text"><a class="person-link" href="pages/team.html#david-serino">David Serino</a> presented a poster on our nanoscale communication systems work at the SUNY Poly Summer Undergraduate Research Program Expo.</p>
+          </div>
+        </article>
+        <article class="news-row">
+          <img src="images/Shreya_poster2.jpg" alt="Shreya Marri presenting at the SUNY Poly Research Expo" loading="lazy" />
+          <div>
+            <div class="news-meta">May 2025 · Poster</div>
+            <h3 class="news-title">Shreya Marri at the SUNY Polytechnic Research Expo</h3>
+            <p class="news-text"><a class="person-link" href="pages/team.html#shreya-marri">Shreya Marri</a> presented a poster on offline edge AI for IoT ecosystems at the SUNY Polytechnic Research Expo.</p>
+          </div>
+        </article>
+        <article class="news-row">
+          <img src="images/David2_SURP.jpeg" alt="David Serino presenting at the SUNY Undergraduate Research Conference" loading="lazy" />
+          <div>
+            <div class="news-meta">Apr 2025 · Poster</div>
+            <h3 class="news-title">David Serino at the SUNY Undergraduate Research Conference</h3>
+            <p class="news-text"><a class="person-link" href="pages/team.html#david-serino">David Serino</a> presented a poster at the SUNY Undergraduate Research Conference, hosted at Binghamton University.</p>
+          </div>
+        </article>
+        <article class="news-row">
+          <img src="images/Dante_Surp.jpeg" alt="Dante Riccoboni presenting at the SUNY Undergraduate Research Conference" loading="lazy" />
+          <div>
+            <div class="news-meta">Apr 2025 · Poster</div>
+            <h3 class="news-title">Dante Riccoboni presents wireless power transfer prototype</h3>
+            <p class="news-text"><a class="person-link" href="pages/team.html#dante-riccoboni">Dante Riccoboni</a> presented our wireless power transfer prototype at the SUNY Undergraduate Research Conference, hosted at Binghamton University.</p>
+          </div>
+        </article>
+        <article class="news-row">
+          <span class="news-tile">Paper</span>
+          <div>
+            <div class="news-meta">2025 · Paper</div>
+            <h3 class="news-title">From Cloud to Edge in IEEE IoT Magazine</h3>
+            <p class="news-text">Our paper on enabling offline IoT with small-scale language models was published in IEEE Internet of Things Magazine. <a class="news-link" href="https://doi.org/10.1109/MIOT.2025.3608631" target="_blank" rel="noopener">Read paper →</a></p>
+          </div>
+        </article>
+        </details>
       </div>
-
-      <aside>
-        <div class="side-card">
-          <h3>Sponsored Projects</h3>
-          <div class="support-item">
-            <strong>SUNY Seed Grant</strong>
-            <span>Developing semiconductor pathways</span>
-          </div>
-          <div class="support-item">
-            <strong>DEVCOM TDAC</strong>
-            <span>Foundational AI model research</span>
-          </div>
-        </div>
-        <div class="side-card">
-          <a class="coe-logo" href="https://sunypoly.edu" target="_blank" rel="noopener">
-            <img src="images/sunypoly-college-of-engineering.jpg"
-              alt="SUNY Polytechnic Institute, College of Engineering" />
-          </a>
-          <p>A research group in the College of Engineering at SUNY Polytechnic Institute, 100 Seymour Road, Utica,
-            NY. <a class="text-link" href="https://maps.google.com/?q=SUNY+Polytechnic+Institute+Utica+NY"
-              target="_blank" rel="noopener">Map →</a></p>
-        </div>
-      </aside>
     </div>
   </section>
 
   <!-- 5. TEAM + JOIN -->
-  <section class="team-band">
+  <section class="team-band on-dark">
     <div class="wrap team-grid">
       <div>
         <div class="home-label">The Team</div>
         <h2>Students <em>build</em> this lab.</h2>
-        <p>Led by Dr. Amit Sangwan (PhD, Northeastern University), our postdoc, Master's, and undergraduate researchers lead their own projects and present them as co-authors at international conferences. We are recruiting motivated students and
-          welcome academic, clinical, and industry collaborators.</p>
+        <p>Led by Dr. Amit Sangwan (PhD, Northeastern University), our postdoc, Master's, and undergraduate researchers lead their own projects and present them as co-authors at international conferences. We are recruiting motivated students and welcome academic, clinical, and industry collaborators.</p>
         <div class="team-actions">
-          <a class="btn gold" href="pages/team.html">Meet the team <span>→</span></a>
-          <a class="btn ghost" href="pages/contact.html">Opportunities <span>→</span></a>
+          <a class="btn gold" href="pages/team.html">Meet the team <span aria-hidden="true">→</span></a>
+          <a class="btn ghost" href="pages/team.html#join">Join the lab <span aria-hidden="true">→</span></a>
         </div>
       </div>
-      <div class="faces">
-        <div class="face">
-          <div class="face-avatar"><img src="images/amit-sangwan.jpg" alt="Dr. Amit Sangwan" /></div>
-          <div class="face-name">Amit Sangwan</div>
-          <div class="face-role">PI</div>
-        </div>
-        <div class="face">
-          <div class="face-avatar">AY</div>
-          <div class="face-name">Abdelmoula Yazizi</div>
-          <div class="face-role">Postdoc</div>
-        </div>
-        <div class="face">
-          <div class="face-avatar"><img src="images/Shreya-marri.jpg" alt="Shreya Marri" /></div>
-          <div class="face-name">Shreya Marri</div>
-          <div class="face-role">MS · CS</div>
-          <span class="grad-tag">Graduated</span>
-        </div>
-        <div class="face">
-          <div class="face-avatar">SB</div>
-          <div class="face-name">Satwik Rao Balguri</div>
-          <div class="face-role">MS · CS</div>
-          <span class="grad-tag">Graduated</span>
-        </div>
-        <div class="face">
-          <div class="face-avatar">SP</div>
-          <div class="face-name">Shreayasee Poddar</div>
-          <div class="face-role">MS · Data Analytics</div>
-        </div>
-        <div class="face">
-          <div class="face-avatar"><img src="images/David_Serino.jpg" alt="David Serino" /></div>
-          <div class="face-name">David Serino</div>
-          <div class="face-role">Undergrad · ECE</div>
-        </div>
-        <div class="face">
-          <div class="face-avatar"><img src="images/Dante-Riccoboni.jpg" alt="Dante Riccoboni" /></div>
-          <div class="face-name">Dante Riccoboni</div>
-          <div class="face-role">Undergrad · ECE</div>
-          <span class="grad-tag">Graduated</span>
-        </div>
-        <div class="face">
-          <div class="face-avatar"><img src="images/Andrew-Reed.jpg" alt="Andrew Reed" /></div>
-          <div class="face-name">Andrew Reed</div>
-          <div class="face-role">Undergrad · ECE</div>
-        </div>
-        <div class="face">
-          <div class="face-avatar"><img src="images/Hunter-Hanrahan.jpg" alt="Hunter Hanrahan" /></div>
-          <div class="face-name">Hunter Hanrahan</div>
-          <div class="face-role">Undergrad · ECE</div>
-        </div>
-        <div class="face">
-          <div class="face-avatar">ZS</div>
-          <div class="face-name">Zackery Sparro</div>
-          <div class="face-role">Undergrad · ECE</div>
-        </div>
-        <div class="face">
-          <div class="face-avatar">MS</div>
-          <div class="face-name">May Sunday</div>
-          <div class="face-role">Undergrad · ECE</div>
+
+      <div>
+        <div class="team-photos">
+          <figure>
+            <img src="images/David2_SURP.jpeg" width="1200" height="675" loading="lazy"
+              alt="David Serino with his research poster on machine-learning classification for wireless systems" />
+            <figcaption><b><a class="person-link" href="pages/team.html#david-serino">David Serino</a></b>Machine-learning signal classification for next-generation wireless · Summer research poster, 2025</figcaption>
+          </figure>
+          <figure>
+            <img src="images/Dante_Surp.jpeg" width="1200" height="675" loading="lazy"
+              alt="Dante Riccoboni with his research poster on ultrasonic power transfer for implanted medical devices" />
+            <figcaption><b><a class="person-link" href="pages/team.html#dante-riccoboni">Dante Riccoboni</a></b>Ultrasonic power transfer for implanted medical devices · Summer research poster, 2025</figcaption>
+          </figure>
         </div>
       </div>
     </div>
   </section>
 
+  </main>
+
   <footer>
-    <span class="footer-copy">© 2026 NanoWireless Lab · SUNY Polytechnic Institute · 100 Seymour Rd, Utica, NY
-      13502</span>
+    <span class="footer-copy">© 2026 NanoWireless Lab · College of Engineering, SUNY Polytechnic Institute · 100 Seymour Rd, Utica, NY 13502</span>
     <div class="footer-links">
-      <a href="https://scholar.google.com/citations?user=TsjzTJYAAAAJ&hl=en" target="_blank" rel="noopener">Google
-        Scholar</a>
+      <a href="https://scholar.google.com/citations?user=TsjzTJYAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
       <a href="mailto:sangwaa@sunypoly.edu">Email</a>
     </div>
   </footer>
 
   <script src="js/main.js"></script>
-  <script>
-    // Hero background: slow-drifting network in SUNY gold over the campus photo
-    (function () {
-      const canvas = document.getElementById('hero-canvas');
-      if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const ctx = canvas.getContext('2d');
-      const hero = canvas.parentElement;
-      const COLOR = '235, 171, 33';
-      const MAX_DIST = 150;
-      let nodes = [], pulses = [];
-
-      function resize() {
-        canvas.width = hero.offsetWidth;
-        canvas.height = hero.offsetHeight;
-      }
-
-      function initNodes() {
-        const count = Math.round(canvas.width * canvas.height / 16000);
-        nodes = Array.from({ length: count }, () => ({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          vx: (Math.random() - 0.5) * 0.2,
-          vy: (Math.random() - 0.5) * 0.2,
-          r: Math.random() * 1.5 + 1,
-        }));
-      }
-
-      function draw() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        nodes.forEach(n => {
-          n.x += n.vx; n.y += n.vy;
-          if (n.x < 0 || n.x > canvas.width) n.vx *= -1;
-          if (n.y < 0 || n.y > canvas.height) n.vy *= -1;
-        });
-        for (let i = 0; i < nodes.length; i++) {
-          for (let j = i + 1; j < nodes.length; j++) {
-            const dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y;
-            const d = Math.sqrt(dx * dx + dy * dy);
-            if (d < MAX_DIST) {
-              ctx.beginPath();
-              ctx.moveTo(nodes[i].x, nodes[i].y);
-              ctx.lineTo(nodes[j].x, nodes[j].y);
-              ctx.strokeStyle = `rgba(${COLOR},${(1 - d / MAX_DIST) * 0.18})`;
-              ctx.lineWidth = 1;
-              ctx.stroke();
-            }
-          }
-        }
-        nodes.forEach(n => {
-          ctx.beginPath();
-          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${COLOR},0.45)`;
-          ctx.fill();
-        });
-        pulses = pulses.filter(p => p.alpha > 0.01);
-        pulses.forEach(p => {
-          p.r += 1.6; p.alpha *= 0.965;
-          const g = ctx.createRadialGradient(p.x, p.y, p.r * 0.1, p.x, p.y, p.r);
-          g.addColorStop(0, `rgba(${COLOR}, ${p.alpha * 0.5})`);
-          g.addColorStop(1, `rgba(${COLOR}, 0)`);
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = g;
-          ctx.fill();
-        });
-        requestAnimationFrame(draw);
-      }
-
-      setInterval(() => {
-        const n = nodes[Math.floor(Math.random() * nodes.length)];
-        if (n) pulses.push({ x: n.x, y: n.y, r: 0, alpha: 0.5 });
-      }, 1800);
-
-      window.addEventListener('resize', () => { resize(); initNodes(); });
-      resize();
-      initNodes();
-      draw();
-    })();
-  </script>
 </body>
 
 </html>

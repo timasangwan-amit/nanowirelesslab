@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+/* Fonts load via <link> tags in each page's <head> (Inter 300-700, Playfair Display). */
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -39,30 +39,32 @@
 }
 
 [data-theme="dark"] {
-  --bg:        #000000;
-  --bg-white:  #09090B;
-  --nav-bg:    rgba(0, 0, 0, 0.85);
-  --hero-overlay: 0, 0, 0;
-  --bg-glass:  rgba(9, 9, 11, 0.7);
+  /* Dark mode is built on SUNY navy, so it matches the navy bands and header */
+  --bg:        #0A1328;
+  --bg-white:  #0D182F;
+  --nav-bg:    rgba(10, 19, 40, 0.88);
+  --hero-overlay: 10, 19, 40;
+  --bg-glass:  rgba(13, 24, 47, 0.7);
   --bg-contact: rgba(255, 255, 255, 0.03);
-  --bg-card-subtle: rgba(255, 255, 255, 0.02);
-  --bg-hover:  rgba(255, 255, 255, 0.08);
-  --border:    rgba(255, 255, 255, 0.12);
-  --border-lt: rgba(255, 255, 255, 0.06);
+  --bg-card-subtle: #111E3A;
+  --bg-hover:  rgba(157, 181, 227, 0.1);
+  --border:    rgba(173, 193, 230, 0.14);
+  --border-lt: rgba(173, 193, 230, 0.07);
   --gold-text: #EBAB21;
-  --blue:      #8FAADC;
-  --blue-lt:   rgba(143, 170, 220, 0.1);
-  --blue-mid:  rgba(143, 170, 220, 0.3);
-  --blue-dark: #D4D4D8;
-  --text-dark: #F4F4F5;
-  --text-mid:  #A1A1AA;
-  --text-mute: #71717A;
-  --text-faint:#3F3F46;
-  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.6);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.8);
-  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.9);
+  --blue:      #9DB5E3;
+  --blue-lt:   rgba(157, 181, 227, 0.1);
+  --blue-mid:  rgba(157, 181, 227, 0.3);
+  --blue-dark: #E1E7F2;
+  --text-dark: #F1F4F9;
+  --text-mid:  #C2CBDB;
+  --text-mute: #97A3BA;
+  --text-faint:#5B6880;
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
   --contact-border: 1px solid rgba(255, 255, 255, 0.1);
   --btn-gradient: var(--suny-blue);
+  color-scheme: dark;
 }
 
 html { scroll-behavior: smooth; transition: background-color 0.3s ease; }
@@ -87,71 +89,63 @@ body {
 a { color: var(--blue); text-decoration: none; transition: var(--transition); }
 a:hover { color: var(--blue-dark); text-decoration: none; }
 
-/* ── NAV ── */
-.nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem 3rem;
-  background: var(--nav-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
+/* ── SITE HEADER: one navy bar with the lab mark, SUNY Poly wordmark and nav ── */
+.site-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+  background: var(--suny-navy);
+  border-bottom: 3px solid var(--suny-gold);
+  color: #fff;
 }
-.nav-logo {
-  font-family: var(--font-serif);
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--text-dark);
+.site-header-inner {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0.8rem 3rem;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: #fff;
   text-decoration: none;
-  transition: var(--transition);
 }
-.nav-logo span { color: var(--blue); font-style: italic; }
-.nav-logo:hover { opacity: 0.8; }
+.brand:hover { color: #fff; opacity: 0.9; }
+.brand-mark { width: 34px; height: 34px; flex-shrink: 0; display: block; }
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.brand-name em { color: var(--suny-gold); font-style: italic; }
+.brand-suny {
+  display: flex;
+  align-items: center;
+  padding-left: 1.25rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.28);
+}
+.brand-suny img { height: 20px; width: auto; display: block; }
 
+.nav { margin-left: auto; }
 .nav-links {
   display: flex;
-  gap: 2.2rem;
+  gap: 1.9rem;
   list-style: none;
   margin: 0;
-  margin-left: auto;
   align-items: center;
 }
-
-.theme-toggle {
-  background: none;
-  border: none;
-  color: var(--text-mute);
-  cursor: pointer;
-  padding: 0.5rem;
-  margin-left: 2rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: var(--transition);
-  border-radius: 50%;
-  border: 1px solid transparent;
-}
-.theme-toggle:hover { color: var(--blue); background: var(--blue-lt); border-color: var(--blue-mid); }
-
-.theme-toggle .sun-icon { display: none; }
-.theme-toggle .moon-icon { display: block; }
-[data-theme="dark"] .theme-toggle .sun-icon { display: block; }
-[data-theme="dark"] .theme-toggle .moon-icon { display: none; }
-
 .nav-links a {
-  color: var(--text-mute);
-  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.95rem;
   font-weight: 500;
-  text-transform: capitalize;
   text-decoration: none;
   transition: var(--transition);
   position: relative;
-  padding: 0.5rem 0;
+  padding: 0.4rem 0;
 }
 .nav-links a::after {
   content: '';
@@ -166,32 +160,33 @@ a:hover { color: var(--blue-dark); text-decoration: none; }
 .nav-links a:hover::after,
 .nav-links a.active::after { width: 100%; }
 .nav-links a:hover,
-.nav-links a.active { color: var(--blue-dark); }
+.nav-links a.active { color: #fff; }
 
+.theme-toggle,
 .nav-menu-btn {
-  display: none;
   background: none;
-  border: none;
+  border: 1px solid transparent;
+  color: rgba(255, 255, 255, 0.8);
   cursor: pointer;
-  font-size: 1.5rem;
-  color: var(--text-mid);
-}
-
-/* ── SUNY AFFILIATION BAR ── */
-.suny-bar {
-  background: var(--suny-blue);
-  border-bottom: 3px solid var(--suny-gold);
-  padding: 0.45rem 3rem;
+  padding: 0.45rem;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 1rem;
-  font-size: 0.78rem;
-  letter-spacing: 0.06em;
+  justify-content: center;
+  border-radius: 50%;
+  transition: var(--transition);
 }
-.suny-bar a { display: flex; align-items: center; }
-.suny-bar img { height: 22px; width: auto; display: block; }
-.suny-bar span { color: rgba(255, 255, 255, 0.8); }
+.theme-toggle:hover,
+.nav-menu-btn:hover { color: var(--suny-gold); border-color: rgba(235, 171, 33, 0.5); }
+.nav-menu-btn { display: none; border-radius: 2px; }
+.theme-toggle .sun-icon { display: none; }
+.theme-toggle .moon-icon { display: block; }
+[data-theme="dark"] .theme-toggle .sun-icon { display: block; }
+[data-theme="dark"] .theme-toggle .moon-icon { display: none; }
+
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--suny-gold);
+  outline-offset: 3px;
+}
 
 /* ── BUTTONS ── */
 .btn-primary,
@@ -355,16 +350,27 @@ footer {
 .anim-4 { animation: fade-up 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s both; }
 
 /* ── RESPONSIVE ── */
-@media (max-width: 768px) {
-  .nav { padding: 1rem 1.5rem; }
-  .nav-links { display: none; flex-direction: column; gap: 1.5rem; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg-white); border-bottom: 1px solid var(--border); padding: 2rem; box-shadow: var(--shadow-sm); }
+@media (max-width: 1024px) {
+  .nav-links { gap: 1.25rem; }
+  .brand-suny { padding-left: 0.9rem; }
+}
+
+@media (max-width: 860px) {
+  .nav-links { display: none; flex-direction: column; align-items: flex-start; gap: 1.25rem; position: absolute; top: 100%; left: 0; right: 0; background: var(--suny-navy); border-bottom: 3px solid var(--suny-gold); padding: 1.5rem 1.25rem; }
   .nav-links.open { display: flex; }
-  .nav-menu-btn { display: block; }
+  .nav-menu-btn { display: flex; }
+  .theme-toggle { margin-left: auto; }
+}
+
+@media (max-width: 768px) {
+  .site-header-inner { padding: 0.7rem 1rem; gap: 0.75rem; }
   .contact-strip { flex-direction: column; align-items: flex-start; margin: 1.5rem; padding: 2rem; }
   footer { flex-direction: column; align-items: center; text-align: center; gap: 1rem; padding: 2rem 1.5rem; }
   .page-header { padding: 3rem 1rem 2.5rem; }
-  .suny-bar { padding: 0.45rem 1rem; }
-  .suny-bar span { display: none; }
+  .brand-name { font-size: 1.05rem; }
+}
+@media (max-width: 540px) {
+  .brand-suny { display: none; }
 }
 
 /* ── INNER-PAGE WIDTH: centre content at the homepage's 1180px column ── */
@@ -382,4 +388,24 @@ footer {
     margin-left: max(3rem, calc((100% - 1084px) / 2));
     margin-right: max(3rem, calc((100% - 1084px) / 2));
   }
+}
+
+/* ── FOOTER WIDTH: line the footer up with the 1180px content column ── */
+@media (min-width: 769px) {
+  body footer {
+    padding-left: max(3rem, calc((100% - 1084px) / 2));
+    padding-right: max(3rem, calc((100% - 1084px) / 2));
+  }
+}
+
+/* ── SCROLL REVEAL: sections ease in as they enter the viewport.
+   The .reveal class is added by js/main.js, so content stays visible without JS. ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
 }
